@@ -276,9 +276,10 @@ const ITEMS = [
     keywords:["uv","o1","omni","full color","full-color"] },
 
   { id:"cnc", type:"machine", cat:"fab", level:3, emoji:"⚙️", grades:[6,12],
-    name:"Makera Z1 CNC Machine",
-    tagline:"A robotic carver that shapes wood, foam, and plastic.",
-    what:"The Makera Z1 is a desktop CNC (computer numerical control) machine. It uses a spinning cutting bit to carve designs out of materials. It can cut thicker materials than a laser and can even carve in 3D, like a relief map with real hills and valleys.",
+    name:"Makera Z1 CNC Machines",
+    qty:"2 Makera Z1 machines",
+    tagline:"Two robotic carvers that shape wood, foam, and plastic.",
+    what:"We have two Makera Z1 desktop CNC (computer numerical control) machines, so two groups can carve at the same time. It uses a spinning cutting bit to carve designs out of materials. It can cut thicker materials than a laser and can even carve in 3D, like a relief map with real hills and valleys.",
     ideas:[
       {s:"Math", t:"Explore scale and measurement by carving a model at different sizes."},
       {s:"Social Studies", t:"Carve a 3D relief map of Tennessee or a historic site."},
@@ -653,7 +654,7 @@ const ITEMS = [
    images folder and add a line below, e.g.  keva: "images/keva.jpg",
    ========================================================= */
 const PHOTOS = {};
-["3dprinter","laser","uvprinter","bn2","flashforge","beebot","botley","chompsaw","cubelets","drones","finch","gamego","incubator","magblocks","makedo","metaquest","microbit","ozobotevo","shaketables","snapcircuits","spheroblueprint","spherobolt","spheroindi","strawbees","vexaim","vexcte"].forEach(id => PHOTOS[id] = `images/${id}.jpg`);
+["3dprinter","laser","uvprinter","cnc","bn2","flashforge","beebot","botley","chompsaw","cubelets","drones","finch","gamego","incubator","magblocks","makedo","metaquest","microbit","ozobotevo","shaketables","snapcircuits","spheroblueprint","spherobolt","spheroindi","strawbees","vexaim","vexcte"].forEach(id => PHOTOS[id] = `images/${id}.jpg`);
 function mediaHTML(i){
   return PHOTOS[i.id]
     ? `<div class="media"><img src="${PHOTOS[i.id]}" alt="${esc(i.name)}" loading="lazy"></div>`
