@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCS STEM Hub Learning Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* BCS STEM Hub palette */
+    --navy:#023047; --amber:#ffb703; --sky:#8ecae6; --blue:#219ebc;
+    --bg:#f3f9fc; --card:#ffffff; --ink:#023047; --muted:#4a6272; --line:#d6e9f2;
+    --teal:#13708a; /* darker shade of #219ebc so link text stays readable */
+    --teal-soft:#e4f3fa; --coral:#ffb703; --coral-soft:#fff3d1;
+    --sun:#ffb703; --sun-soft:#fff6dc; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:var(--teal);font-weight:700}
+  button{font:inherit;cursor:pointer}
+
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#0b4a66 55%,var(--blue) 100%);color:#fff;padding:28px 24px 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:var(--sky);opacity:.18}
+  .hero::before{content:"";position:absolute;right:140px;bottom:-120px;width:220px;height:220px;border-radius:50%;background:var(--amber);opacity:.18}
+  .hero-inner{position:relative;z-index:1}
+  .hero-inner{max-width:1180px;margin:0 auto}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.8rem;opacity:.85;margin:0 0 8px}
+  .hero h1{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.15;margin:0 0 12px;font-weight:800}
+  .hero h1 span{color:var(--amber)}
+  .lead{max-width:700px;font-size:1.1rem;margin:0 0 18px;opacity:.95}
+  .hero-links{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-links a{background:var(--amber);color:var(--navy);text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:800}
+  .hero-links a.alt{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+
+  .layout{position:relative;z-index:2;max-width:1180px;margin:-44px auto 40px;padding:0 24px;display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .chat{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(20,40,60,.12);display:flex;flex-direction:column;height:660px;position:sticky;top:16px;overflow:hidden}
+  @media (max-width:900px){.chat{position:static;height:560px}}
+  .chat-head{display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--navy);color:#fff}
+  .chat-head small{color:var(--sky)!important}
+  .avatar{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .chat-head strong{display:block;font-size:1.05rem}
+  .chat-head small{color:var(--muted)}
+  .messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:90%;padding:10px 14px;border-radius:16px;font-size:.97rem}
+  .msg.bot{background:#eaf5fa;border-bottom-left-radius:4px;align-self:flex-start}
+  .msg.user{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+  .msg ul,.msg ol{margin:4px 0 6px;padding-left:20px}
+  .typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a7a29a;animation:blink 1s infinite}
+  .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+  .quick button{border:1.5px solid var(--teal);color:var(--teal);background:#fff;border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
+  .quick button:hover{background:var(--teal-soft)}
+  .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .chat-input input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit}
+  .chat-input input:focus{outline:none;border-color:var(--teal)}
+  .chat-input button{background:var(--amber);color:var(--navy);border:0;border-radius:12px;padding:0 16px;font-weight:800}
+
+  .explore{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(20,40,60,.08);padding:20px}
+  .explore h2{margin:0 0 4px;font-size:1.4rem}
+  .explore .sub{margin:0 0 16px;color:var(--muted)}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .tabs{display:flex;background:#eaf5fa;border-radius:12px;padding:4px;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:700;color:var(--muted)}
+  .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .toolbar input,.toolbar select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+  .toolbar input{flex:1;min-width:180px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.88rem;color:var(--muted)}
+  .chips button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+  .count{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .card{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .15s,box-shadow .15s;background:#fff}
+  .card:hover,.card:focus{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,40,60,.1);outline:none}
+  .card{padding:0;overflow:hidden}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .media{height:160px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:1.5px solid var(--line);position:relative;overflow:hidden;padding:10px}
+  .media img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .media.art{background:linear-gradient(135deg,var(--sky) 0%,#d9eef7 60%,#fff3d1 100%)}
+  .media.art.machine{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%)}
+  .media.art .emoji{font-size:3.6rem;filter:drop-shadow(0 4px 6px rgba(2,48,71,.25))}
+  .media.art::after{content:"";position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--amber);opacity:.55}
+  .media.art::before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:#fff;opacity:.5}
+  .card .emoji{font-size:2.2rem;line-height:1}
+  .card h3{margin:0;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:999px}
+  .badge.machine{background:var(--coral-soft);color:#7a5600}
+  .badge.lend{background:#dff1f9;color:var(--navy)}
+  .badge.lvl{background:var(--teal-soft);color:var(--teal)}
+  .card .more{align-self:flex-start;border:0;background:none;color:var(--teal);font-weight:800;padding:0}
+  .empty{color:var(--muted)}
+
+  dialog{border:0;border-radius:22px;padding:0;max-width:680px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(20,30,40,.45)}
+  .d-head{padding:24px 24px 16px;background:linear-gradient(135deg,#e4f3fa,#fff6dc);position:relative}
+  .d-head .emoji{font-size:2.6rem}
+  .d-top{display:flex;gap:18px;align-items:center}
+  .d-top .media{width:150px;height:150px;flex:none;border-radius:16px;border:1.5px solid var(--line)}
+  .d-top .media.art .emoji{font-size:3rem}
+  @media (max-width:560px){.d-top{flex-direction:column;align-items:flex-start}.d-top .media{width:100%;height:190px}}
+  .d-head h2{margin:6px 0 6px;padding-right:40px}
+  .close{position:absolute;top:14px;right:14px;border:0;background:#fff;width:36px;height:36px;border-radius:50%;font-size:1.2rem}
+  .d-body{padding:8px 24px 24px;max-height:60vh;overflow-y:auto}
+  .d-body h3{margin:18px 0 6px;font-size:1.02rem}
+  .d-body ul,.d-body ol{margin:0;padding-left:22px}
+  .d-body li{margin-bottom:4px}
+  .tag{font-weight:800;color:var(--teal)}
+  .note{background:var(--sun-soft);border-radius:12px;padding:10px 14px}
+  .d-actions{display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px;border-top:1px solid var(--line)}
+  .btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;text-decoration:none;display:inline-block}
+  .btn.primary{background:var(--amber);color:var(--navy)}
+  .btn.ghost{background:var(--teal-soft);color:var(--teal)}
+  footer{text-align:center;color:var(--muted);padding:0 24px 32px;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">BCS STEM Hub · Lending Library &amp; Technology Learning Center</p>
+    <h1>Explore, borrow, and learn: <span>no experience needed.</span></h1>
+    <p class="lead">Browse the machines in our Technology Learning Center and more than 40 kits in our Lending Library. Not sure where to begin? Ask Hub Helper. There are no silly questions here.</p>
+    <div class="hero-links">
+      <a id="reserveLink" href="#" target="_blank" rel="noopener">Reserve on MyTurn</a>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="chat" aria-label="Hub Helper chat">
+    <div class="chat-head">
+      <div class="avatar" aria-hidden="true">🤖</div>
+      <div><strong>Hub Helper</strong><small>Your friendly STEM guide</small></div>
+    </div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="quick" class="quick"></div>
+    <form id="chatForm" class="chat-input">
+      <input id="chatText" placeholder="Try: “robots for kindergarten”" autocomplete="off" aria-label="Message Hub Helper">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <section class="explore" aria-label="Explore tools and kits">
+    <h2>Explore what's available</h2>
+    <p class="sub">Click any card to see what it does, classroom ideas, and your first steps.</p>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="all" aria-selected="true">Everything</button>
+        <button role="tab" data-tab="machine" aria-selected="false">Tech Learning Center</button>
+        <button role="tab" data-tab="lend" aria-selected="false">Lending Library</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search tools, subjects, ideas…" aria-label="Search">
+      <select id="catSelect" aria-label="Category"></select>
+      <select id="gradeSelect" aria-label="Grade band">
+        <option value="">All grades</option>
+        <option value="-1,2">PreK–2</option>
+        <option value="3,5">Grades 3–5</option>
+        <option value="6,8">Grades 6–8</option>
+        <option value="9,12">Grades 9–12</option>
+      </select>
+    </div>
+    <div class="chips" id="levelChips"></div>
+    <p class="count" id="count"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+
+<dialog id="detail"></dialog>
+
+<footer id="footer"></footer>
+
+<script>
+/* =========================================================
+   SETTINGS: STEM Hub contact info and links
+   ========================================================= */
+const HUB = {
+  name: "BCS STEM Hub",
+  contactEmail: "stemhub@bradleyschools.org",
+  phone: "423-476-0620 ext. 2411",
+  address: "PIE Center, 2337 Parker St NE, Cleveland, TN 37311",
+  siteUrl: "https://sites.google.com/bradleyschools.org/bcs-stem-hub/home",
+  reserveUrl: "https://bcsstemhub.myturn.com/library/inventory/browse",
+  expressUrl: "https://bcsstemhub.myturn.com/library/inventory/show/1326611",
+  quoteFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdlAzG4kyjXwZj4b1lTWixqFjQH3s9DGiHGYWpJALy29-iiVg/viewform",
+  helpFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfAue3-CkxQJOQmTCXn6VRe2_d0RlcHRLOwGNX3myyg9fWYTA/viewform",
+  pblUrl: "https://app.schoolai.com/student-space?code=ZRRH"
+};
+
+/* =========================================================
+   CATEGORIES (the words after each are what Hub Helper listens for)
+   ========================================================= */
+const CATS = {
+  fab:        {label:"🛠️ Making & Fabrication", words:["fabricat","maker","makerspace"]},
+  robotics:   {label:"🤖 Robotics & Coding", words:["robot","robots","robotics","coding","code","program","programming","computer science"]},
+  build:      {label:"🧱 Building & Engineering", words:["build","building","engineer","engineering","construct","structure","structures","cardboard"]},
+  science:    {label:"🔬 Science & Health", words:["life science","health","anatomy","microscope","earthquake","hatch","biology"]},
+  electronics:{label:"💡 Circuits & Electronics", words:["circuit","circuits","electric","electricity","electronic","electronics"]},
+  xr:         {label:"🥽 VR & AR", words:["vr","virtual reality","augmented","ar","virtual"]},
+  logic:      {label:"🧩 Math & Logic", words:["logic","puzzle","puzzles","measurement","measuring"]},
+  books:      {label:"📚 Books & Careers", words:["books","career","careers","read aloud","read-aloud"]}
+};
+
+/* =========================================================
+   CATALOG
+   type: "machine" (Tech Learning Center) or "lend" (Lending Library)
+   level: 1 = Easy start, 2 = Some practice, 3 = Ready for a challenge
+   grades: [lowest, highest]  (-1 = PreK, 0 = K)
+   ========================================================= */
+const ITEMS = [
+  // ================= TECHNOLOGY LEARNING CENTER =================
+  { id:"3dprinter", type:"machine", cat:"fab", level:1, emoji:"🧊", grades:[0,12],
+    name:"Bambu Lab P1S 3D Print Farm", qty:"5 Bambu Lab P1S printers",
+    tagline:"Our five-printer mini print farm turns digital designs into real objects, fast.",
+    what:"A 3D printer builds objects layer by layer from melted plastic. Our mini print farm of five Bambu Lab P1S printers lives in the STEM Hub's Technology Learning Center, where teachers and students can use it. The P1S is a fast, enclosed printer, so with five running at once a whole class's designs can be printed quickly. You design (or download) a 3D model, free slicing software prepares it, and the printers do the rest. You can also send us a file through our 3D printing service.",
+    ideas:[
+      {s:"Math", t:"Design 3D shapes to explore volume and surface area, then hold and measure the real thing."},
+      {s:"Science", t:"Print models of cells, molecules, fossils, or landforms students can pass around."},
+      {s:"Social Studies", t:"Recreate historical artifacts or landmarks and write museum-style labels."},
+      {s:"ELA", t:"Students print an important object from a novel and write about what it symbolizes."},
+      {s:"Engineering", t:"Whole-class design challenges: with five printers, every team's prototype can be printed and tested."}],
+    firstSteps:["Make a free Tinkercad account and try one of its starter lessons (about 20 minutes).","Design something tiny, like a name tag or keychain.","Visit the Technology Learning Center to print it with Hub staff, or send it to the 3D printing service."],
+    note:"3D printing service: about $0.07 per gram of filament (for example, 210 keychains cost about $55). Use the quote form to request a print. Want a printer in your own classroom? Borrow a Flashforge Adventurer 5M from the Lending Library.",
+    quote:true,
+    resources:[{label:"Tinkercad (free 3D design)",url:"https://www.tinkercad.com"},{label:"Bambu Lab",url:"https://bambulab.com"},{label:"MakerWorld (free models from Bambu Lab)",url:"https://makerworld.com"},{label:"Printables (free models)",url:"https://www.printables.com"}],
+    keywords:["3d","3-d","bambu","p1s","print farm","tinkercad","filament"] },
+
+  { id:"flashforge", type:"lend", cat:"fab", level:1, emoji:"🖨️", grades:[3,12], qty:"2 printers",
+    name:"Flashforge Adventurer 5M 3D Printer",
+    tagline:"Borrow a 3D printer to use right in your own classroom.",
+    what:"The Flashforge Adventurer 5M is a beginner-friendly 3D printer you can check out from the Lending Library. Students watch their designs come to life in the classroom, which is great for longer projects where they print, test, and redesign.",
+    ideas:[
+      {s:"Math", t:"Print 3D shapes and compare their volumes and surface areas."},
+      {s:"Science", t:"Print, test, and redesign a prototype as part of an engineering unit."},
+      {s:"Engineering", t:"Keep a printer in the room for an ongoing design-and-test challenge."}],
+    firstSteps:["Practice designing in Tinkercad first.","Reserve a printer on MyTurn and pick it up at the STEM Hub.","Print a small test object before starting student projects."],
+    note:"Prints can take hours, so plan ahead. Hub staff can show you how to set it up and load filament.",
+    resources:[{label:"Tinkercad (free 3D design)",url:"https://www.tinkercad.com"},{label:"Thingiverse (free models; preview before printing)",url:"https://www.thingiverse.com"}],
+    keywords:["flashforge","adventurer","borrow a 3d","3d printer to borrow"] },
+
+  { id:"laser", type:"machine", cat:"fab", level:2, emoji:"🔆", grades:[3,12],
+    name:"xTool P3 Laser Cutter",
+    tagline:"Cut and engrave wood, cardboard, acrylic, leather, and more.",
+    what:"Our xTool P3 laser cutter uses a focused beam of light to cut or engrave designs into materials. You create a flat (2D) design on the computer, even in Canva, and the laser follows it precisely. It's great for puzzles, signs, models, and custom classroom tools.",
+    ideas:[
+      {s:"Math", t:"Cut tangrams, fraction tiles, or engraved coordinate grids."},
+      {s:"Science", t:"Cut parts for model bridges, wind turbine blades, or food-web puzzles."},
+      {s:"Social Studies", t:"Build layered wooden topographic maps of a region you're studying."},
+      {s:"Art", t:"Create layered wood art, stencils, or engraved student drawings."},
+      {s:"ELA", t:"Engrave favorite quotes or cut story-sequence puzzle pieces."}],
+    firstSteps:["Design your idea in Canva (simple shapes and bold lines work best).","Submit it on the quote form. You'll get a sample with your final quote.","Approve the quote, and we'll cut your project."],
+    note:"Laser cutting service: material cost + $0.10 per minute of machine time + 15% for material waste. $5 minimum per request. All jobs need approval before cutting.",
+    quote:true,
+    resources:[{label:"xTool website",url:"https://www.xtool.com"},{label:"Canva",url:"https://www.canva.com"}],
+    keywords:["laser","xtool","p3","engrav","acrylic"] },
+
+  { id:"uvprinter", type:"machine", cat:"fab", level:2, emoji:"🖨️", grades:[0,12],
+    name:"xTool O1 Omni UV Printer",
+    tagline:"Print full-color images right onto wood, acrylic, metal, and more.",
+    what:"A UV printer sprays ink directly onto the surface of an object, and UV light dries it instantly. Students' full-color artwork can go onto tiles, wood blocks, acrylic, and other objects, not just paper.",
+    ideas:[
+      {s:"Art", t:"Print student artwork onto tiles or acrylic for a hallway gallery."},
+      {s:"Science", t:"Print labeled diagrams (the water cycle, cell parts) onto durable acrylic."},
+      {s:"Social Studies", t:"Make timeline tiles that combine historical images with student captions."},
+      {s:"ELA", t:"Students redesign a book cover and print it on a wooden block."}],
+    firstSteps:["Gather a student drawing or photo you'd like to print.","Contact the STEM Hub to plan a first print together.","Start with a flat surface, like a wood square or acrylic tag."],
+    note:"Hub staff run this machine with you and will walk you through ink handling and UV safety.",
+    resources:[{label:"xTool website",url:"https://www.xtool.com"}],
+    keywords:["uv","o1","omni","full color","full-color"] },
+
+  { id:"cnc", type:"machine", cat:"fab", level:3, emoji:"⚙️", grades:[6,12],
+    name:"Makera Z1 CNC Machine",
+    tagline:"A robotic carver that shapes wood, foam, and plastic.",
+    what:"The Makera Z1 is a desktop CNC (computer numerical control) machine. It uses a spinning cutting bit to carve designs out of materials. It can cut thicker materials than a laser and can even carve in 3D, like a relief map with real hills and valleys.",
+    ideas:[
+      {s:"Math", t:"Explore scale and measurement by carving a model at different sizes."},
+      {s:"Social Studies", t:"Carve a 3D relief map of Tennessee or a historic site."},
+      {s:"Engineering", t:"Build furniture, joinery projects, or parts for a larger build."},
+      {s:"Art", t:"Carve signs or relief sculptures from student designs."}],
+    firstSteps:["Ask the STEM Hub for a demo to see how a project goes from design to carving.","Start with a simple 2D sign carved into soft wood.","Plan training with Hub staff before a class project."],
+    note:"Staff must be present while it runs. Eye and ear protection are required.",
+    resources:[{label:"Makera website",url:"https://www.makera.com"},{label:"Autodesk free education software",url:"https://www.autodesk.com/education"}],
+    keywords:["cnc","makera","z1","carv","router","mill"] },
+
+  { id:"bn2", type:"machine", cat:"fab", level:2, emoji:"🏷️", grades:[0,12],
+    name:"Roland BN2-20A Printer/Cutter (Sticker Maker)",
+    tagline:"Print full-color stickers, labels, and decals, then cut them out in one step.",
+    what:"The Roland VersaSTUDIO BN2-20A is a 20-inch desktop printer and cutter. It prints vibrant full-color designs on vinyl, film, paper, or heat-transfer material, then cuts around each shape automatically. It's perfect for stickers, labels, decals, posters, and T-shirt graphics. We also use it to make branded keychains.",
+    ideas:[
+      {s:"Art", t:"Turn student artwork or mascots into professional die-cut stickers."},
+      {s:"Business / CTE", t:"Students run a mini sticker business: design, price, produce, and sell."},
+      {s:"ELA", t:"Make character stickers for a class novel or reading-reward stickers."},
+      {s:"Classroom", t:"Create T-shirt transfers for a club or event, or labels for classroom supplies."}],
+    firstSteps:["Create a design with a bold outline (PNG or PDF works well).","Contact the STEM Hub to plan your project.","Start with a small batch of stickers before larger runs."],
+    note:"Ask the STEM Hub about available materials (sticker vinyl, heat-transfer media). Split key rings for keychains are not included.",
+    resources:[{label:"Roland DGA website",url:"https://www.rolanddga.com"}],
+    keywords:["bn2","bn-2","bn 2","roland","versastudio","sticker","decal","label","t-shirt","tshirt","heat transfer","keychain"] },
+
+  // ================= LENDING LIBRARY: ROBOTICS & CODING =================
+  { id:"beebot", type:"lend", cat:"robotics", level:1, emoji:"🐝", grades:[-1,2], qty:"Hive of 6 Bee-Bots",
+    name:"Bee-Bot Hive",
+    tagline:"Friendly floor robots for our youngest coders. No screens needed.",
+    what:"Bee-Bots are button-programmed robots that teach directions, sequencing, and problem solving. Students press the arrows, then GO!",
+    ideas:[{s:"Math", t:"Program Bee-Bot to land on the correct number or shape on a mat."},{s:"ELA", t:"Move Bee-Bot to letters to spell sight words."},{s:"Social Studies", t:"Navigate a map of the school or community."}],
+    firstSteps:["Try moving forward, turning, and pressing GO yourself.","Use masking tape to make a simple grid on the floor.","Let students take turns as 'programmer' and 'tester'."],
+    keywords:["bee-bot","beebot","bee bot"] },
+
+  { id:"botfamily", type:"lend", cat:"robotics", level:1, emoji:"🚗", grades:[-1,2], qty:"4 themed activity tins",
+    name:"Bot Family Activity Tins",
+    tagline:"Themed, screen-free coding adventures for early learners.",
+    what:"Each Bot Family tin comes with a theme for young students to explore through simple coding and storytelling. Tins available: #1 People Who Help Us, #2 Transport & Industry, #3 Countryside, and #4 Seaside.",
+    ideas:[{s:"Social Studies", t:"Use 'People Who Help Us' to learn about community helpers."},{s:"ELA", t:"Students tell a story as the bot travels from scene to scene."},{s:"Science", t:"Use the Seaside or Countryside tin to talk about habitats."}],
+    firstSteps:["Pick the tin that matches your current unit.","Explore it yourself for 15 minutes.","Introduce it in a small-group center."],
+    keywords:["bot family","activity tin","tins","seaside","countryside","people who help"] },
+
+  { id:"botley", type:"lend", cat:"robotics", level:1, emoji:"🤖", grades:[0,3],
+    name:"Botley 2.0",
+    tagline:"A screen-free coding robot with a handheld remote programmer.",
+    what:"Botley 2.0 introduces coding without screens. Students plan a path, enter the steps on the remote, and watch Botley follow them. It can even avoid obstacles and follow lines.",
+    ideas:[{s:"Math", t:"Count steps and measure distances on a grid."},{s:"ELA", t:"Build a story path where Botley visits each scene in order."},{s:"Computer Science", t:"Introduce loops and if/then thinking with obstacle challenges."}],
+    firstSteps:["Program Botley to move forward 3 steps and turn.","Build a simple maze with blocks.","Challenge students to code the shortest path."],
+    keywords:["botley"] },
+
+  { id:"ozobotari", type:"lend", cat:"robotics", level:1, emoji:"🔵", grades:[0,8], qty:"Classroom kit, 12-pack",
+    name:"Ozobot Ari Classroom Kit",
+    tagline:"Ozobot's newest, larger coding robot for the whole class.",
+    what:"Ozobot Ari is a small robot students can code by drawing color codes or by using block coding. It's a wonderful, low-stress first step into coding.",
+    ideas:[{s:"Math", t:"Code Ari to trace shapes and measure perimeter."},{s:"Social Studies", t:"Have Ari travel a historical route on a map."},{s:"Computer Science", t:"Move from color codes to block coding."}],
+    firstSteps:["Try one of Ozobot's free ready-made classroom lessons.","Test your first color-code path on paper.","Have students code in pairs."],
+    resources:[{label:"Ozobot Classroom",url:"https://ozobot.com"}],
+    keywords:["ozobot ari","ari"] },
+
+  { id:"ozobotevo", type:"lend", cat:"robotics", level:1, emoji:"🔴", grades:[0,8], qty:"Classroom kit, 18-pack",
+    name:"Ozobot Evo Classroom Kit",
+    tagline:"Tiny robots that follow lines and color codes. Code with markers!",
+    what:"Ozobot Evo follows lines drawn on paper. Students 'code' it by drawing color patterns with markers, then move on to block coding with OzoBlockly.",
+    ideas:[{s:"ELA", t:"Evo 'acts out' a story's plot by traveling to scene drawings."},{s:"Math", t:"Code paths that make geometric shapes."},{s:"Science", t:"Model a life cycle or food chain path."}],
+    firstSteps:["Draw a thick black line with a marker and watch Evo follow it.","Add color codes to make it speed up, turn, or spin.","Try a ready-made lesson from Ozobot's free library."],
+    resources:[{label:"Ozobot Classroom",url:"https://ozobot.com"}],
+    keywords:["ozobot evo","evo","ozobot","ozobots"] },
+
+  { id:"spheroindi", type:"lend", cat:"robotics", level:1, emoji:"🏎️", grades:[-1,2], qty:"8-pack",
+    name:"Sphero Indi Cars",
+    tagline:"Little cars that are coded with colored tiles. No screens needed.",
+    what:"Indi is a small robot car that reads colored tiles on the floor: green means speed up, red means stop, and so on. Young students design tracks and debug them through play.",
+    ideas:[{s:"Math", t:"Build a track that passes through numbers in order."},{s:"ELA", t:"Drive Indi to retell the beginning, middle, and end of a story."},{s:"Computer Science", t:"Introduce debugging: why didn't Indi reach the finish?"}],
+    firstSteps:["Lay out a few color tiles and watch Indi react.","Challenge students to reach a goal.","Add obstacles for more of a challenge."],
+    resources:[{label:"Sphero Edu",url:"https://sphero.com"}],
+    keywords:["indi"] },
+
+  { id:"spherobolt", type:"lend", cat:"robotics", level:1, emoji:"⚪", grades:[3,12], qty:"Sphero BOLT Power Pack (15 robots) and Sphero BOLT+ Power Pack (15 robots)",
+    name:"Sphero BOLT & BOLT+ Robots",
+    tagline:"Rolling robot balls students code from a tablet or computer.",
+    what:"Sphero BOLT is a durable robot ball with an LED screen and sensors. Students start by drawing paths, move up to block coding, and can even try JavaScript. We have two 15-robot power packs, so you can borrow a full class set.",
+    ideas:[{s:"Math", t:"Program a path using angles and distances, then measure the results."},{s:"Science", t:"Explore speed, distance, and time with real data from the robot."},{s:"Art", t:"Roll a Sphero through paint to create coded art."}],
+    firstSteps:["Download the free Sphero Edu app.","Try the 'Draw' mode first.","Move on to block coding with a ready-made activity."],
+    resources:[{label:"Sphero Edu",url:"https://sphero.com"}],
+    keywords:["sphero","bolt","bolt+"] },
+
+  { id:"spheroblueprint", type:"lend", cat:"build", level:2, emoji:"🔩", grades:[5,12],
+    name:"Sphero Blueprint Build Kit",
+    tagline:"Build real machines with beams, gears, and motors, then code them.",
+    what:"Sphero Blueprint is an engineering kit that uses metal-like beams, gears, and motors to build working machines. Students can add motion and coding as they go.",
+    ideas:[{s:"Engineering", t:"Design and build a machine that solves a real problem."},{s:"Science", t:"Explore gears, levers, and simple machines."},{s:"Math", t:"Calculate gear ratios and predict speed."}],
+    firstSteps:["Build one of the starter machines in the guide.","Modify it to change how it moves.","Give students an open-ended design challenge."],
+    resources:[{label:"Sphero Edu",url:"https://sphero.com"}],
+    keywords:["blueprint"] },
+
+  { id:"finch", type:"lend", cat:"robotics", level:1, emoji:"🐦", grades:[0,12], qty:"Flock of 5, plus a single Finch",
+    name:"Finch Robot 2.0",
+    tagline:"A friendly robot that grows with students from K to 12.",
+    what:"The Finch Robot 2.0 from BirdBrain Technologies uses a micro:bit as its brain. Students can code it with simple blocks or text languages like Python, so it works for many ages.",
+    ideas:[{s:"Art", t:"Attach a marker and code the Finch to draw."},{s:"Math", t:"Code polygons and investigate angle measures."},{s:"Computer Science", t:"Use sensors to make Finch react to light or obstacles."}],
+    firstSteps:["Explore BirdBrain's free Finch lessons.","Try making Finch move, light up, and beep.","Borrow the flock of 5 for small groups."],
+    resources:[{label:"BirdBrain Technologies",url:"https://www.birdbraintechnologies.com"}],
+    keywords:["finch","birdbrain"] },
+
+  { id:"microbit", type:"lend", cat:"robotics", level:1, emoji:"🟩", grades:[3,12], qty:"Class set of 18 (V2)",
+    name:"micro:bit V2 Class Set",
+    tagline:"Tiny programmable computers with lights, buttons, and sensors.",
+    what:"A micro:bit is a pocket-sized computer students code with drag-and-drop blocks. It has LED lights, buttons, a speaker, a microphone, and motion and temperature sensors, so students can build games, step counters, and science tools.",
+    ideas:[{s:"Math", t:"Code a dice simulator and collect data on probability."},{s:"Science", t:"Use the temperature or light sensor to collect real data."},{s:"Computer Science", t:"Build rock-paper-scissors using the motion sensor."}],
+    firstSteps:["Open MakeCode in your browser and try the 'Flashing Heart' tutorial. You don't even need the device.","Borrow the set and try one lesson yourself first.","Run the same tutorial with students."],
+    resources:[{label:"MakeCode for micro:bit (free)",url:"https://makecode.microbit.org"},{label:"micro:bit Educational Foundation",url:"https://microbit.org"}],
+    keywords:["micro:bit","microbit","micro bit","makecode"] },
+
+  { id:"cubelets", type:"lend", cat:"robotics", level:1, emoji:"🎲", grades:[0,12],
+    name:"Cubelets Boundless Builder Set",
+    tagline:"Magnetic robot blocks that snap together. No coding required to start.",
+    what:"Each Cubelet does one job: some sense, some think, and some act. Snap them together and the robot behaves differently depending on how it's built. It's a great introduction to how robots and systems work.",
+    ideas:[{s:"Science", t:"Model how the senses, brain, and muscles work together."},{s:"Engineering", t:"Challenge: build a robot that moves toward light."},{s:"Computer Science", t:"Older students can reprogram blocks with code."}],
+    firstSteps:["Snap together a battery, a sensor, and a drive block.","Swap one block and predict what will change.","Give students a 'make it do this' challenge."],
+    keywords:["cubelet","cubelets"] },
+
+  { id:"drones", type:"lend", cat:"robotics", level:2, emoji:"🚁", grades:[5,12], qty:"Classroom set of 12 CoDrone EDU drones, plus a PVC obstacle course",
+    name:"CoDrone EDU Drones & Obstacle Course",
+    tagline:"Programmable drones and a course to fly them through.",
+    what:"CoDrone EDU drones can be flown with a controller or programmed with blocks or Python. The classroom set includes 12 drones, smart controllers, 48 rechargeable batteries, and spare parts. We recommend 2 students per drone. Borrow the PVC obstacle course for flight challenges.",
+    ideas:[{s:"Math", t:"Program flight paths using distance, speed, and angles."},{s:"Science", t:"Explore lift, thrust, gravity, and drag."},{s:"Computer Science", t:"Code an autonomous flight through the obstacle course."}],
+    firstSteps:["Explore Robolink's free BaseCamp lessons.","Practice flying in an open space.","Set up the obstacle course for a team challenge."],
+    note:"Charge batteries before your lesson, and fly indoors in an open area.",
+    resources:[{label:"Robolink BaseCamp",url:"https://learn.robolink.com"}],
+    keywords:["drone","drones","codrone","obstacle course","fly"] },
+
+  { id:"gamego", type:"lend", cat:"robotics", level:1, emoji:"🎮", grades:[3,12],
+    name:"GameGO",
+    tagline:"A handheld game console students program themselves.",
+    what:"GameGO is a handheld console that students program with Microsoft MakeCode Arcade. They design characters, levels, and rules, then play their own video game.",
+    ideas:[{s:"Computer Science", t:"Design a game with variables, scoring, and levels."},{s:"ELA", t:"Turn a story into a game with characters and a plot."},{s:"Math", t:"Use coordinates and variables to move sprites."}],
+    firstSteps:["Try a free MakeCode Arcade tutorial in your browser.","Load a game onto a GameGO.","Have students remix a game and swap with a partner."],
+    resources:[{label:"MakeCode Arcade (free)",url:"https://arcade.makecode.com"}],
+    keywords:["gamego","game go","arcade","video game"] },
+
+  { id:"vexaim", type:"lend", cat:"robotics", level:2, emoji:"👁️", grades:[3,12],
+    name:"VEX AIM Coding Robot",
+    tagline:"A ready-to-go coding robot with AI vision.",
+    what:"VEX AIM is a pre-built robot with a camera that can recognize objects. Students code it with blocks or Python to find, move, and react to things around it. It's a great way to introduce artificial intelligence.",
+    ideas:[{s:"Computer Science", t:"Explore how robots 'see' and make decisions with AI."},{s:"Math", t:"Use coordinates to navigate to targets."},{s:"Science", t:"Design an experiment that tests the robot's sensors."}],
+    firstSteps:["Explore VEX's free starter activities.","Code a simple drive-and-turn program.","Try an AI vision challenge."],
+    resources:[{label:"VEX Robotics",url:"https://www.vexrobotics.com"}],
+    keywords:["vex aim","aim"] },
+
+  { id:"vexiq", type:"lend", cat:"robotics", level:2, emoji:"🦾", grades:[4,8],
+    name:"VEX IQ Robotics Kit (1st Generation)",
+    tagline:"Snap-together robots for building, coding, and competing.",
+    what:"VEX IQ uses snap-together plastic pieces, motors, and sensors to build robots, which students then code with VEXcode blocks or Python. It's popular for robotics clubs and competitions.",
+    ideas:[{s:"Engineering", t:"Build a robot that picks up and moves objects."},{s:"Computer Science", t:"Code an autonomous routine for a challenge field."},{s:"Math", t:"Calculate wheel rotations to drive exact distances."}],
+    firstSteps:["Build the starter 'Clawbot' from the instructions.","Drive it with the controller.","Move on to VEXcode programming."],
+    resources:[{label:"VEX Robotics",url:"https://www.vexrobotics.com"}],
+    keywords:["vex iq","vexiq","iq"] },
+
+  { id:"vexcte", type:"lend", cat:"robotics", level:3, emoji:"🏭", grades:[9,12],
+    name:"VEX CTE Workcell",
+    tagline:"An industrial robot arm system for career and technical education.",
+    what:"The VEX CTE Workcell is a 6-axis robot arm with conveyors and sensors that models a real factory production line. High school students learn industrial automation and programming skills used in manufacturing careers.",
+    ideas:[{s:"Business / CTE", t:"Program a pick-and-place sorting line like a real factory."},{s:"Engineering", t:"Optimize a process for speed and accuracy."},{s:"Computer Science", t:"Code the arm with VEXcode blocks or Python."}],
+    firstSteps:["Contact the STEM Hub for an introduction to the Workcell.","Work through VEX's CTE curriculum lessons.","Plan a unit with clear career connections."],
+    resources:[{label:"VEX Robotics",url:"https://www.vexrobotics.com"}],
+    keywords:["workcell","cte","robot arm","industrial"] },
+
+  // ================= LEGO =================
+  { id:"legocsai", type:"lend", cat:"robotics", level:1, emoji:"🧠", grades:[0,8], qty:"Sets for grades K–2, 3–5, and 6–8",
+    name:"LEGO Education Computer Science & AI",
+    tagline:"Hands-on LEGO lessons in coding and artificial intelligence.",
+    what:"These LEGO Education sets teach computer science and AI concepts through building and coding. There's a set for each grade band: K–2, 3–5, and 6–8.",
+    ideas:[{s:"Computer Science", t:"Explore how computers follow instructions and recognize patterns."},{s:"ELA", t:"Build and code a model that retells a story."},{s:"Science", t:"Discuss how AI makes predictions from data."}],
+    firstSteps:["Pick the set for your grade band.","Try the first lesson in the teacher materials.","Run the lesson with a small group."],
+    resources:[{label:"LEGO Education",url:"https://education.lego.com"}],
+    keywords:["computer science & ai","computer science and ai","lego ai","ai set","artificial intelligence"] },
+
+  { id:"legoearly", type:"lend", cat:"build", level:1, emoji:"🧸", grades:[-1,1],
+    name:"LEGO Education Early Learning",
+    tagline:"Big, colorful bricks for early STEM and storytelling.",
+    what:"These LEGO DUPLO-sized sets support early math, social-emotional learning, and storytelling through guided, playful building.",
+    ideas:[{s:"Math", t:"Build towers to compare 'taller' and 'shorter.'"},{s:"ELA", t:"Build a scene and retell a favorite story."},{s:"Social Studies", t:"Build community places and talk about who works there."}],
+    firstSteps:["Let students explore freely first.","Use a lesson card for guided building.","Have students share what they built."],
+    resources:[{label:"LEGO Education",url:"https://education.lego.com"}],
+    keywords:["early learning","duplo"] },
+
+  { id:"spike", type:"lend", cat:"robotics", level:2, emoji:"🧱", grades:[6,12],
+    name:"LEGO Education SPIKE Prime",
+    tagline:"Build and code LEGO robots with motors and sensors.",
+    what:"SPIKE Prime combines LEGO bricks with motors, sensors, and a programmable hub. Students build machines and robots, then code them with blocks or Python.",
+    ideas:[{s:"Engineering", t:"Design a robot that sorts objects by color."},{s:"Science", t:"Build and test levers, gears, and pulleys."},{s:"Math", t:"Use gear ratios to explore proportional relationships."}],
+    firstSteps:["Complete the 'Getting Started' unit in the SPIKE app.","Try one lesson with a small group.","Ask the STEM Hub about co-teaching support."],
+    resources:[{label:"LEGO Education",url:"https://education.lego.com"}],
+    keywords:["spike","spike prime","lego"] },
+
+  { id:"legotech", type:"lend", cat:"build", level:1, emoji:"⚙️", grades:[2,8],
+    name:"LEGO Education Tech Machines",
+    tagline:"Build machines to explore how things move and work.",
+    what:"These LEGO sets let students build working machines with gears, axles, and levers, so they can explore forces, motion, and engineering design.",
+    ideas:[{s:"Science", t:"Investigate how gears change speed and direction."},{s:"Engineering", t:"Redesign a machine to make it stronger or faster."},{s:"Math", t:"Measure and graph how far a vehicle travels."}],
+    firstSteps:["Build one model from the instructions.","Ask students to predict what happens if one part changes.","Test, record, and compare."],
+    resources:[{label:"LEGO Education",url:"https://education.lego.com"}],
+    keywords:["tech machines"] },
+
+  // ================= BUILDING & ENGINEERING =================
+  { id:"keva", type:"lend", cat:"build", level:1, emoji:"🪵", grades:[0,12], qty:"200 planks",
+    name:"KEVA Structures",
+    tagline:"Identical wooden planks that build towers, bridges, and more.",
+    what:"KEVA planks are all the same size, so students rely on balance, gravity, and design (no glue or connectors) to build amazing structures.",
+    ideas:[{s:"Engineering", t:"Who can build the tallest tower in 10 minutes?"},{s:"Math", t:"Explore patterns, symmetry, and area."},{s:"Social Studies", t:"Recreate famous landmarks."}],
+    firstSteps:["Build a simple tower yourself.","Give students a design challenge with a time limit.","Reflect: what made the strongest designs work?"],
+    keywords:["keva","planks","plank"] },
+
+  { id:"makedo", type:"lend", cat:"build", level:1, emoji:"📦", grades:[0,8],
+    name:"Makedo Cardboard Construction Kit",
+    tagline:"Kid-safe tools for building big things out of cardboard.",
+    what:"Makedo includes reusable screws and safe tools so students can turn recycled cardboard into forts, prototypes, sculptures, and inventions.",
+    ideas:[{s:"Engineering", t:"Prototype a solution to a classroom problem."},{s:"Social Studies", t:"Build a model of a historic home or community."},{s:"Art", t:"Create large-scale cardboard sculptures."}],
+    firstSteps:["Collect boxes from home or the cafeteria.","Practice the safe-saw and screw tools.","Launch a cardboard challenge!"],
+    resources:[{label:"Makedo",url:"https://www.make.do"}],
+    keywords:["makedo","make do","make.do"] },
+
+  { id:"chompsaw", type:"lend", cat:"build", level:1, emoji:"🪚", grades:[2,12],
+    name:"Chompsaw",
+    tagline:"A kid-safe power saw made for cutting cardboard.",
+    what:"Chompsaw is a power tool designed for kids. It cuts cardboard cleanly while being safe for fingers, so students can build more precise cardboard projects.",
+    ideas:[{s:"Engineering", t:"Cut precise parts for cardboard prototypes."},{s:"Art", t:"Make cardboard sculptures and puzzles."},{s:"Math", t:"Measure, mark, and cut geometric shapes."}],
+    firstSteps:["Watch a quick demo on how to use Chompsaw.","Practice on scrap cardboard.","Pair it with makedo for a full build challenge."],
+    keywords:["chompsaw","saw"] },
+
+  { id:"strawbees", type:"lend", cat:"build", level:1, emoji:"🥤", grades:[0,8],
+    name:"Strawbees STEAM School Kit",
+    tagline:"Build with straws and connectors to prototype anything.",
+    what:"Strawbees connectors join straws to make shapes, structures, and moving mechanisms. They're quick to build with and easy to take apart.",
+    ideas:[{s:"Math", t:"Build 2D and 3D shapes and count edges and vertices."},{s:"Science", t:"Model molecules or build moving animal mechanisms."},{s:"Engineering", t:"Design the strongest bridge using only Strawbees."}],
+    firstSteps:["Build a triangle and a square, and test which is stronger.","Try one free Strawbees classroom activity.","Give an open-ended build challenge."],
+    resources:[{label:"Strawbees Classroom",url:"https://strawbees.com"}],
+    keywords:["strawbees","straw"] },
+
+  { id:"airtoobz", type:"lend", cat:"build", level:1, emoji:"💨", grades:[0,8],
+    name:"Airtoobz",
+    tagline:"Build air-powered tube systems that move balls and scarves.",
+    what:"Airtoobz is a building system of clear tubes and fans. Students design paths where moving air carries objects, learning about air pressure and engineering design.",
+    ideas:[{s:"Science", t:"Explore air pressure, force, and motion."},{s:"Engineering", t:"Design a system that moves a ball the farthest."},{s:"Math", t:"Time and graph how fast objects travel."}],
+    firstSteps:["Set up a simple tube path.","Let students predict, then test.","Challenge teams to redesign and improve."],
+    keywords:["airtoobz","air toobz","air tube"] },
+
+  { id:"magblocks", type:"lend", cat:"build", level:1, emoji:"🧲", grades:[-1,5], qty:"Magnetic Building Blocks and Magnetic Sticks (class set of 8)",
+    name:"Magnetic Building Blocks & Sticks",
+    tagline:"Snap-together magnetic shapes for building and exploring.",
+    what:"Magnetic blocks and sticks click together to build 2D and 3D shapes. They're great for geometry, early engineering, and exploring magnetism.",
+    ideas:[{s:"Math", t:"Build 3D shapes and count faces, edges, and vertices."},{s:"Science", t:"Explore attract and repel."},{s:"Engineering", t:"Build the tallest free-standing structure."}],
+    firstSteps:["Let students explore freely.","Give shape-building challenges.","Connect builds to your geometry vocabulary."],
+    keywords:["magnetic","magnet","magnets","magnetic sticks"] },
+
+  { id:"shaketables", type:"lend", cat:"science", level:1, emoji:"🌋", grades:[2,12], qty:"Set of 4",
+    name:"Earthquake Shake Tables",
+    tagline:"Test whether student-built structures can survive an earthquake.",
+    what:"Shake tables simulate earthquakes so students can test how well their structures hold up, then redesign them to be stronger. It's a classic engineering design challenge.",
+    ideas:[{s:"Science", t:"Learn about plate tectonics and earthquake waves."},{s:"Engineering", t:"Design an earthquake-resistant building with limited materials."},{s:"Social Studies", t:"Research how different countries build for earthquakes."}],
+    firstSteps:["Build a simple structure from spaghetti and marshmallows.","Test it on the shake table.","Redesign and test again."],
+    keywords:["shake table","shake tables","earthquake"] },
+
+  // ================= CIRCUITS & ELECTRONICS =================
+  { id:"snapcircuits", type:"lend", cat:"electronics", level:1, emoji:"🔌", grades:[2,12], qty:"10 different sets",
+    name:"Snap Circuits",
+    tagline:"Snap-together electronics. Build real circuits without soldering.",
+    what:"Snap Circuits pieces snap onto a base grid to build working circuits: lights, alarms, motors, radios, and more. Available sets: Classic, Bric Structures, Code Journey, Flight Deck, FM Radio, Green Energy, My Home, RC Snap Rover, and the Snap2It Board Game.",
+    ideas:[{s:"Science", t:"Build series and parallel circuits and compare them."},{s:"Engineering", t:"Use Green Energy to explore solar and wind power."},{s:"Computer Science", t:"Use Code Journey to connect coding and circuits."}],
+    firstSteps:["Build project #1 from the manual.","Let students follow the manual in pairs.","Challenge them to change one part and explain what happens."],
+    keywords:["snap circuit","snap circuits","snap2it","snap rover","fm radio","green energy","flight deck","code journey","bric"] },
+
+  { id:"littlebits", type:"lend", cat:"electronics", level:1, emoji:"🧩", grades:[3,8],
+    name:"Sphero littleBits Invention Kit",
+    tagline:"Magnetic electronic blocks for inventing gadgets.",
+    what:"littleBits are color-coded electronic modules (power, input, output) that snap together with magnets. Students build inventions like alarms, moving creatures, and art machines.",
+    ideas:[{s:"Engineering", t:"Invent a gadget that solves a classroom problem."},{s:"Science", t:"Explore inputs and outputs."},{s:"Art", t:"Build moving art or light-up displays."}],
+    firstSteps:["Connect power + button + light.","Swap the light for a motor.","Give students an invention challenge."],
+    resources:[{label:"Sphero Edu",url:"https://sphero.com"}],
+    keywords:["littlebits","little bits"] },
+
+  // ================= SCIENCE & HEALTH =================
+  { id:"microscopes", type:"lend", cat:"science", level:1, emoji:"🔬", grades:[2,12],
+    name:"Microscopes",
+    tagline:"Take a closer look at cells, plants, and tiny critters.",
+    what:"Classroom microscopes for observing prepared slides or samples students collect themselves.",
+    ideas:[{s:"Science", t:"Compare plant and animal cells."},{s:"Art", t:"Draw what you see as scientific illustrations."},{s:"ELA", t:"Write observation journals."}],
+    firstSteps:["Practice focusing on a prepared slide.","Teach microscope handling and care.","Have students collect and view their own samples."],
+    keywords:["microscope","microscopes","cells"] },
+
+  { id:"incubator", type:"lend", cat:"science", level:2, emoji:"🐣", grades:[0,8],
+    name:"Incubator Hatch Kits",
+    tagline:"Hatch chicks and watch life cycles happen in your classroom.",
+    what:"Hatch kits include an incubator so students can observe eggs develop and hatch over about three weeks.",
+    ideas:[{s:"Science", t:"Track the life cycle and record daily observations."},{s:"Math", t:"Graph temperature and humidity data."},{s:"ELA", t:"Keep a hatching journal or write a narrative from the chick's point of view."}],
+    firstSteps:["Plan your timeline (about 21 days) and a home for the chicks after hatching.","Set up and test the incubator before adding eggs.","Assign student jobs to monitor it."],
+    note:"Plan ahead! Arrange where the chicks will go after they hatch before you start.",
+    keywords:["incubator","hatch","chick","chicks","egg","eggs","life cycle"] },
+
+  { id:"bloodpressure", type:"lend", cat:"science", level:2, emoji:"🩺", grades:[6,12],
+    name:"Blood Pressure Simulator",
+    tagline:"Practice taking blood pressure like a health professional.",
+    what:"The simulator lets students practice measuring blood pressure with realistic readings. It's ideal for health science, anatomy, and careers in medicine.",
+    ideas:[{s:"Science", t:"Learn how the heart and circulatory system work."},{s:"Business / CTE", t:"Practice a real clinical skill for healthcare careers."},{s:"Math", t:"Interpret blood pressure data and ranges."}],
+    firstSteps:["Watch a short video on taking a manual blood pressure reading.","Practice on the simulator yourself.","Have students practice in pairs."],
+    keywords:["blood pressure","nursing","medical","healthcare","health science"] },
+
+  // ================= VR & AR =================
+  { id:"metaquest", type:"lend", cat:"xr", level:2, emoji:"🥽", grades:[6,12], qty:"24 headsets",
+    name:"Meta Quest 3S VR Headsets",
+    tagline:"Take your class on virtual field trips anywhere in the world.",
+    what:"Meta Quest 3S headsets put students inside immersive virtual worlds: walk through ancient Rome, explore the human body, or visit the International Space Station. We have 24 headsets, enough for a full class.",
+    ideas:[{s:"Social Studies", t:"Take a virtual field trip to historic sites."},{s:"Science", t:"Explore space, oceans, or the inside of a cell."},{s:"ELA", t:"Visit a story's setting, then write a descriptive piece."}],
+    firstSteps:["Try a headset yourself with Hub support.","Choose one short experience tied to your lesson.","Plan for rotations and short sessions (10–15 minutes)."],
+    note:"Follow your district's guidelines and Meta's age recommendations for VR use.",
+    keywords:["meta quest","quest","metaquest","vr","virtual reality","headset","headsets","goggles"] },
+
+  { id:"mergecube", type:"lend", cat:"xr", level:1, emoji:"🧊", grades:[0,8], qty:"Class set",
+    name:"Merge Cube Class Set",
+    tagline:"Hold a planet, a heart, or a volcano in your hand with AR.",
+    what:"The Merge Cube is a soft foam cube that turns into 3D objects when viewed through a phone or tablet with the Merge EDU app. Students can rotate and explore everything from the solar system to the human heart.",
+    ideas:[{s:"Science", t:"Explore the solar system or the human heart up close."},{s:"Social Studies", t:"Examine historical artifacts in 3D."},{s:"ELA", t:"Describe an object in detail using sensory language."}],
+    firstSteps:["Install Merge EDU on an iPad.","Try one simulation yourself.","Have students explore in pairs with guiding questions."],
+    resources:[{label:"Merge EDU",url:"https://mergeedu.com"}],
+    keywords:["merge","merge cube","ar"] },
+
+  { id:"virtualitee", type:"lend", cat:"xr", level:1, emoji:"👕", grades:[3,12],
+    name:"Virtuali-Tee (Augmented Reality Human Body)",
+    tagline:"A T-shirt that reveals the human body in augmented reality.",
+    what:"Point a tablet at the Virtuali-Tee shirt and the app shows the organs, skeleton, and systems inside the body in 3D.",
+    ideas:[{s:"Science", t:"Explore body systems and how they work together."},{s:"Health", t:"Learn about the heart, lungs, and digestion."},{s:"ELA", t:"Write 'a journey through the body' narratives."}],
+    firstSteps:["Install the Virtuali-Tee app on an iPad.","Have a volunteer wear the shirt.","Explore one body system at a time."],
+    keywords:["virtuali-tee","virtualitee","tee","human body","t-shirt ar"] },
+
+  { id:"ipad", type:"lend", cat:"xr", level:1, emoji:"📱", grades:[0,12],
+    name:"iPad",
+    tagline:"A tablet for AR apps, coding, and creating.",
+    what:"Borrow an iPad to run AR apps like Merge EDU or Virtuali-Tee, coding apps for robots, or creative tools.",
+    ideas:[{s:"Computer Science", t:"Drive and code Sphero robots."},{s:"Science", t:"Run AR experiences with the Merge Cube or Virtuali-Tee."},{s:"ELA", t:"Create digital stories and videos."}],
+    firstSteps:["Check which apps you need for your lesson.","Ask the STEM Hub if they're installed.","Test everything before class."],
+    keywords:["ipad","tablet"] },
+
+  // ================= MATH & LOGIC =================
+  { id:"gravitymaze", type:"lend", cat:"logic", level:1, emoji:"🎯", grades:[2,12],
+    name:"Gravity Maze Game",
+    tagline:"A marble-run logic puzzle game.",
+    what:"Gravity Maze challenge cards ask students to build a path that gets a marble to the target. It builds spatial reasoning and logical thinking.",
+    ideas:[{s:"Math", t:"Build spatial reasoning and problem solving."},{s:"Engineering", t:"Design your own challenge for a classmate."},{s:"Science", t:"Talk about gravity and motion."}],
+    firstSteps:["Try an easy challenge card.","Use it as a center or early-finisher activity.","Have students create their own challenges."],
+    keywords:["gravity maze","marble","maze"] },
+
+  { id:"measurement", type:"lend", cat:"logic", level:1, emoji:"📏", grades:[0,5], qty:"25 kits",
+    name:"Measurement Math Kits",
+    tagline:"Hands-on tools for measuring length, weight, and more.",
+    what:"Each kit has hands-on tools for measurement lessons. With 25 kits, every student or pair can have their own.",
+    ideas:[{s:"Math", t:"Measure classroom objects and compare units."},{s:"Science", t:"Measure plant growth over time."},{s:"Engineering", t:"Measure before building in a design challenge."}],
+    firstSteps:["Check the tools in one kit.","Plan a measuring scavenger hunt.","Have students record and compare data."],
+    keywords:["measurement","measure","ruler"] },
+
+  // ================= BOOKS & CAREERS =================
+  { id:"books", type:"lend", cat:"books", level:1, emoji:"📚", grades:[-1,8], qty:"4 book sets",
+    name:"STEAM Career Book Sets",
+    tagline:"Books that help students imagine their future in STEAM.",
+    what:"Book sets for read-alouds and literature circles: Find Your Future in STEAM (set of 5), Get a Job at the... (set of 6), I'm Going to Be an Astronaut: Big Dreams for Little People (set of 9), and Sam the Landscape Architect (set of 9).",
+    ideas:[{s:"ELA", t:"Read aloud, then pair the book with a hands-on STEM challenge."},{s:"Business / CTE", t:"Explore careers and interview a community professional."},{s:"Science", t:"Pair the Astronaut book with a space unit."}],
+    firstSteps:["Choose a book set for your grade.","Read one book aloud.","Pair it with a related kit, like the drones or KEVA planks."],
+    keywords:["book","books","career","careers","astronaut","landscape architect","get a job","find your future"] }
+];
+
+/* =========================================================
+   PHOTOS (from the BCS STEM Hub website). Items not listed here
+   show an illustrated tile. To add one: put the photo in the
+   images folder and add a line below, e.g.  keva: "images/keva.jpg",
+   ========================================================= */
+const PHOTOS = {};
+["3dprinter","laser","uvprinter","bn2","flashforge","beebot","botley","chompsaw","cubelets","drones","finch","gamego","incubator","magblocks","makedo","metaquest","microbit","ozobotevo","shaketables","snapcircuits","spheroblueprint","spherobolt","spheroindi","strawbees","vexaim","vexcte"].forEach(id => PHOTOS[id] = `images/${id}.jpg`);
+function mediaHTML(i){
+  return PHOTOS[i.id]
+    ? `<div class="media"><img src="${PHOTOS[i.id]}" alt="${esc(i.name)}" loading="lazy"></div>`
+    : `<div class="media art ${i.type}" aria-hidden="true"><span class="emoji">${i.emoji}</span></div>`;
+}
+
+/* =========================================================
+   TENNESSEE STANDARDS CONNECTIONS (suggested; review before publishing)
+   Each entry: [subject, grade, code, short description]
+   grade: -1 = PreK, 0 = K, 9 = high school course
+   ========================================================= */
+const TN_SOURCES = {
+  cs: {title:"Tennessee K-12 Computer Science Standards (2022, in effect through 2026-27)", url:"https://futureready-cms.tnedu.gov/sites/default/files/tennessee_k-12_computer_science_standards.pdf"},
+  science: {title:"Tennessee Academic Standards for Science (adopted 2022)", url:"https://www.tn.gov/education/districts/academic-standards/science-standards.html"},
+  math: {title:"Tennessee Mathematics Standards (adopted 2021)", url:"https://www.tn.gov/education/districts/academic-standards/mathematics-standards.html"}
+};
+const M = "Math";
+const TN_MATH = {
+  beebot:[[M,0,"K.CC.B.5","Understand the relationship between numbers and quantities; connect counting to cardinality."],[M,0,"K.G.A.1","Describe the relative positions of objects using terms such as above, below, beside, in front of, behind, between, and next to."],[M,1,"1.MD.A.2","Measure the length of an object using non-standard units and express this length as a whole number of units."],[M,2,"2.MD.B.6","Represent whole numbers as lengths from 0 on a number line."]],
+  botley:[[M,0,"K.CC.B.6","Count to answer 'how many?' questions about as many as 20 things arranged in a line."],[M,1,"1.MD.A.2","Measure the length of an object using non-standard units."],[M,2,"2.MD.A.4","Measure, using whole number lengths, to determine how much longer one object is than another."],[M,3,"3.MD.C.6","Measure areas by counting unit squares."]],
+  ozobotari:[[M,0,"K.G.B.5","Model shapes/solids in the world by building or drawing them."],[M,2,"2.G.A.1","Identify triangles, quadrilaterals, pentagons, and hexagons. Draw two-dimensional shapes having specified attributes."],[M,3,"3.MD.D.8","Solve real-world and mathematical problems involving perimeters of polygons."],[M,6,"6.G.A.3","Draw polygons in the coordinate plane given coordinates for the vertices."]],
+  ozobotevo:[[M,0,"K.G.B.5","Model shapes/solids in the world by building or drawing them."],[M,2,"2.G.A.1","Identify triangles, quadrilaterals, pentagons, and hexagons. Draw two-dimensional shapes having specified attributes."],[M,3,"3.MD.D.8","Solve real-world and mathematical problems involving perimeters of polygons."],[M,4,"4.MD.A.3","Know and apply the area and perimeter formulas for rectangles."]],
+  spherobolt:[[M,4,"4.MD.C.6","Measure angles in whole-number degrees using a protractor. Sketch angles of specified measure."],[M,6,"6.RP.A.3.b","Solve unit rate problems including those involving unit pricing and constant speed."],[M,7,"7.RP.A.2","Recognize and represent proportional relationships between quantities."],[M,8,"8.F.B.4","Construct a function to model a linear relationship between two quantities."],[M,9,"A1.F.IF.B.6","Calculate and interpret the average rate of change of a function over a specified interval."]],
+  finch:[[M,0,"K.G.B.5","Model shapes/solids in the world by building or drawing them."],[M,2,"2.G.A.1","Draw two-dimensional shapes having specified attributes."],[M,4,"4.MD.C.7","Recognize angle measure as additive; solve problems to find unknown angles."],[M,8,"8.G.A.2","Use informal arguments to establish facts about the angle sum and exterior angle of triangles."],[M,9,"G.CO.A.3","Develop definitions of rotations, reflections, and translations."]],
+  microbit:[[M,3,"3.MD.B.3","Draw a pictograph and a scaled bar graph to represent a data set with several categories."],[M,6,"6.SP.B.4","Display a single set of numerical data using dot plots, box plots, pie charts and stem plots."],[M,7,"7.SP.C.6","Calculate theoretical and experimental probability of simple events."],[M,8,"8.SP.B.4","Find probabilities of compound events using organized lists, tables, tree diagrams, and simulation."],[M,9,"A2.S.CP.B.3","Use the Law of Large Numbers to assess the validity of a statistical claim."]],
+  drones:[[M,5,"5.G.A.1","Graph ordered pairs and label points using the first quadrant of the coordinate plane."],[M,6,"6.NS.C.8","Solve problems by graphing points in all four quadrants of the coordinate plane."],[M,6,"6.RP.A.3.b","Solve unit rate problems including constant speed."],[M,8,"8.G.B.5","Apply the Pythagorean Theorem to find the distance between two points in a coordinate system."],[M,9,"G.SRT.C.4","Use side ratios in right triangles to define trigonometric ratios."]],
+  gamego:[[M,4,"4.OA.C.5","Generate a number or shape pattern that follows a given rule."],[M,5,"5.G.A.2","Represent problems by graphing points in the first quadrant of the coordinate plane."],[M,6,"6.EE.B.6","Use variables to represent numbers and write expressions."],[M,6,"6.EE.C.9","Use variables to represent two quantities that change in relationship to one another."],[M,8,"8.F.A.1","Understand that a function is a rule that assigns to each input exactly one output."]],
+  vexaim:[[M,4,"4.MD.A.2","Solve one- or two-step real-world problems involving whole number measurements."],[M,5,"5.G.A.1","Graph ordered pairs and label points using the first quadrant of the coordinate plane."],[M,6,"6.NS.C.8","Solve problems by graphing points in all four quadrants of the coordinate plane."],[M,7,"7.G.B.3","Know the formulas for the area and circumference of a circle and use them to solve problems."]],
+  vexiq:[[M,4,"4.MD.A.2","Solve one- or two-step real-world problems involving whole number measurements."],[M,6,"6.NS.C.8","Solve problems by graphing points in all four quadrants of the coordinate plane."],[M,7,"7.G.B.3","Know the formulas for the area and circumference of a circle and use them to solve problems."],[M,7,"7.RP.A.2","Recognize and represent proportional relationships between quantities."]],
+  spike:[[M,6,"6.RP.A.1","Understand the concept of a ratio and use ratio language."],[M,6,"6.RP.A.3","Use ratio and rate reasoning to solve real-world and mathematical problems."],[M,7,"7.RP.A.2","Recognize and represent proportional relationships between quantities."],[M,9,"A1.F.LE.B.3","Interpret the parameters in a linear or exponential function in terms of a context."]],
+  legotech:[[M,2,"2.MD.A.1","Measure the length of an object by selecting and using appropriate tools."],[M,2,"2.MD.D.9","Given a set of data, create a line plot."],[M,3,"3.MD.B.4","Generate measurement data by measuring lengths; show the data with a line plot."],[M,5,"5.MD.B.2","Make a line plot to display a data set of measurements in fractions of a unit."],[M,8,"8.SP.A.1","Construct and interpret scatter plots for bivariate measurement data."]],
+  keva:[[M,0,"K.CC.A.4","Recognize, describe, extend, and create patterns using concrete materials."],[M,3,"3.MD.C.7","Relate area of rectangles to the operations of multiplication and addition."],[M,4,"4.G.A.3","Recognize and draw lines of symmetry for two-dimensional figures."],[M,5,"5.MD.C.4","Measure volume by counting unit cubes."],[M,9,"G.MG.A.1","Use geometric shapes, their measures, and their properties to model real-world objects."]],
+  strawbees:[[M,0,"K.G.A.3","Identify shapes as two-dimensional or three-dimensional."],[M,0,"K.G.B.4","Describe similarities and differences between two- and three-dimensional shapes/solids."],[M,1,"1.G.A.1","Distinguish between attributes that define a shape; build and draw two-dimensional shapes."],[M,5,"5.G.B.3","Classify two-dimensional figures in a hierarchy based on properties."]],
+  magblocks:[[M,0,"K.G.A.3","Identify shapes as two-dimensional or three-dimensional."],[M,0,"K.G.B.4","Describe similarities and differences between two- and three-dimensional shapes/solids."],[M,1,"1.G.A.1","Distinguish between attributes that define a shape; build and draw two-dimensional shapes."],[M,2,"2.G.A.1","Draw two-dimensional shapes having specified attributes."]],
+  measurement:[[M,0,"K.MD.A.2","Directly compare two objects with a measurable attribute in common."],[M,2,"2.MD.A.2","Measure the length of an object using two different whole number units of measure."],[M,3,"3.MD.A.2","Measure the mass of objects and liquid volume using standard units."],[M,4,"4.MD.A.1","Measure and estimate to determine relative sizes of measurement units within a single system."],[M,5,"5.MD.A.1","Convert customary and metric measurement units within a single system."]],
+  "3dprinter":[[M,0,"K.G.B.5","Model shapes/solids in the world by building or drawing them."],[M,5,"5.MD.C.5","Solve real-world and mathematical problems involving volume of right rectangular prisms."],[M,6,"6.G.A.4","Represent three-dimensional figures using nets and use the nets to find surface area."],[M,7,"7.G.A.1","Solve problems involving scale drawings of geometric figures."],[M,9,"G.GMD.A.2","Use volume and surface area formulas for cylinders, cones, prisms, pyramids, and spheres."]],
+  laser:[[M,3,"3.NF.A.1","Understand a unit fraction as 1 part when a whole is partitioned into equal parts."],[M,3,"3.G.A.2","Partition shapes into parts with equal areas; express each part as a unit fraction."],[M,6,"6.G.A.1","Find the area of triangles, special quadrilaterals, and polygons by composing or decomposing shapes."],[M,9,"G.GPE.A.1","Use coordinates to justify geometric relationships algebraically and to solve problems."]],
+  cnc:[[M,6,"6.RP.A.3","Use ratio and rate reasoning to solve real-world and mathematical problems."],[M,7,"7.G.A.1","Solve problems involving scale drawings, including reproducing a scale drawing at a different scale."],[M,9,"G.SRT.A.1","Use properties of dilations given by a center and a scale factor to solve problems."],[M,9,"A1.N.Q.A.1","Use units as a way to understand real-world problems."]],
+  incubator:[[M,0,"K.MD.C.4","Sort a collection of objects into a given category and compare the categories by group size."],[M,1,"1.MD.C.5","Organize, represent, and interpret data using pictographs, bar graphs, and tally charts."],[M,3,"3.MD.B.3","Draw a pictograph and a scaled bar graph to represent a data set."],[M,5,"5.G.A.2","Graph points in the first quadrant and interpret them in the context of the situation."]],
+  shaketables:[[M,2,"2.MD.A.1","Measure the length of an object by selecting and using appropriate tools."],[M,3,"3.MD.B.3","Draw a pictograph and a scaled bar graph to represent a data set."],[M,4,"4.MD.B.4","Make a line plot to display a data set of measurements in fractions of the same unit."],[M,6,"6.SP.B.5","Summarize numerical data sets in relation to their context."],[M,8,"8.SP.A.1","Construct and interpret scatter plots for bivariate measurement data."]]
+};
+const S = "Science";
+const sc = {
+  KETS11:[S,0,"K.ETS1.1","Apply an engineering design approach to identify and solve practical problems."],
+  KETS12:[S,0,"K.ETS1.2","Use drawings and labels to communicate ideas and designs accurately."],
+  KPS13:[S,0,"K.PS1.3","Construct an evidence-based account of how an object made of a small set of pieces (e.g. blocks, snap cubes) can be disassembled and made into a new object."],
+  ETS112:[S,1,"1.ETS1.2","Ask questions, make observations, and gather information about a situation people want to change to define a simple problem that can be solved."],
+  ETS113:[S,1,"1.ETS1.3","Develop a simple sketch, drawing, or physical model that communicates solutions to others."],
+  ETS122:[S,2,"2.ETS1.2","Recognize that to solve a problem, one may need to break the problem into parts, address each part, and then bring the parts back together."],
+  ETS123:[S,2,"2.ETS1.3","Compare and contrast solutions to a design problem by using evidence to point out strengths and weaknesses of the design."],
+  ETS221:[S,2,"2.ETS2.1","Use appropriate tools to make observations, record data, and refine design ideas."],
+  PS222:[S,2,"2.PS2.2","Plan and carry out an investigation to demonstrate how pushing and/or pulling an object affects the motion of the object within a system."],
+  ETS131:[S,3,"3.ETS1.1","Design a solution to a real-world problem that includes specified criteria and constraints."],
+  PS332:[S,3,"3.PS3.2","Develop a model to show that energy can be transferred from place to place by electric currents in a system (e.g., open, closed, simple, parallel, series circuits)."],
+  ETS141:[S,4,"4.ETS1.1","Categorize the effectiveness of design solutions by testing and comparing them to specified criteria and constraints."],
+  PS343:[S,4,"4.PS3.3","Describe how stored energy can be converted into another form for practical use in a system."],
+  ETS151:[S,5,"5.ETS1.1","Plan and carry out tests on one or more elements of a prototype; apply the results of tests to redesign the prototype."],
+  ETS251:[S,5,"5.ETS2.1","Use appropriate tools to make measurements and answer testable questions."],
+  PS251:[S,5,"5.PS2.1","Plan and carry out an investigation to provide evidence of the effects of balanced and unbalanced forces on the motion of the object."],
+  PS252:[S,5,"5.PS2.2","Make observations and measurements of an object's motion to provide evidence that a pattern can be used to predict future motion."],
+  ETS162:[S,6,"6.ETS1.2","Design, construct, and test a device that either minimizes or maximizes thermal energy transfer."],
+  ETS171:[S,7,"7.ETS1.1","Examine a problem from the medical field (e.g., prosthetic limbs) and design a solution taking into consideration the criteria and constraints."],
+  LS171:[S,7,"7.LS1.1","Develop models that identify and explain the structure and function of major cell organelles and structures."],
+  LS173:[S,7,"7.LS1.3","Develop and use a hierarchical model of a multicellular organism to explain that the body is a system of multiple interacting subsystems."],
+  PS282:[S,8,"8.PS2.2","Ask scientific questions about data to determine how manipulating variables can increase or diminish the electric current and magnetic field strength in electromagnets, generators, and electric motors."],
+  PS285:[S,8,"8.PS2.5","Plan and conduct an investigation to provide evidence that the change in an object's motion depends on the sum of the forces on the object and the mass of the object."],
+  PSCI33:[S,9,"PSCI.PS3.3","Design, build, and refine a device within design constraints that has a series of simple machines to transfer energy and/or do mechanical work."],
+  PHYS36:[S,9,"PHYS1.PS3.6","Recognize and communicate information about energy efficiency and/or inefficiency of machines used in everyday life."],
+  PHYS211:[S,9,"PHYS1.PS2.11","Use experimental evidence to demonstrate that air resistance is a velocity dependent drag force that leads to terminal velocity."],
+  BIO13:[S,9,"BIO1.LS1.3","Use a model to describe how differentiation in a multicellular organism creates specialized cells that perform diverse functions."]
+};
+const earlyBots = [sc.KETS11, sc.ETS112, sc.ETS122, sc.PS222];
+const TN_SCIENCE = {
+  "3dprinter":[sc.KETS12, sc.ETS113, sc.ETS131, sc.ETS151, sc.ETS171, [S,9,"PSCI.PS2.5","Design, evaluate, and refine a device that minimizes the force on an object during a collision."]],
+  laser:[[S,3,"3.ETS1.2","Apply evidence or research to support a design solution."], sc.ETS141, sc.ETS151, sc.ETS162, sc.PSCI33],
+  cnc:[sc.ETS162, sc.ETS171, sc.PSCI33, [S,9,"GEO.ETS2.2","Design, build, and refine a device to reduce or eliminate the effect of weathering, erosion, deposition, or other land-surface changes."]],
+  uvprinter:[[S,0,"K.PS1.1","Plan and conduct an investigation using patterns to classify different kinds of materials by their observable properties."], sc.KETS12, sc.ETS113, [S,3,"3.PS1.3","Construct an argument based on evidence that materials have both fixed and changing properties."], [S,4,"4.ETS2.1","Explain how existing technologies have been designed or improved to increase their benefits, to decrease known risks, and to meet societal demands."]],
+  bn2:[sc.KETS12, sc.ETS113, [S,4,"4.ETS2.1","Explain how existing technologies have been designed or improved to increase their benefits, to decrease known risks, and to meet societal demands."]],
+  beebot:earlyBots, spheroindi:earlyBots, botfamily:[sc.KETS11, sc.ETS122],
+  botley:[...earlyBots, sc.ETS131],
+  ozobotari:[...earlyBots, sc.ETS131, sc.PS252], ozobotevo:[...earlyBots, sc.ETS131, sc.PS252],
+  spherobolt:[[S,4,"4.PS3.1","Use evidence to explain the cause and effect relationship between the speed of an object and the energy of an object."], sc.PS252, sc.PS285, [S,9,"PSCI.PS2.1","Use mathematics and computational thinking to graphically represent how various factors (e.g., position, time, direction of force) affect one-dimensional kinematics parameters."], [S,9,"PHYS1.PS2.1","Investigate and evaluate the graphical and mathematical relationship of one-dimensional kinematic parameters (distance, displacement, speed, velocity, acceleration)."]],
+  drones:[sc.PS251, [S,5,"5.PS2.3","Use evidence to support that the gravitational force exerted by Earth on objects is directed toward the Earth's center."], [S,8,"8.PS2.6","Evaluate and interpret that for every force exerted on an object there is an equal force exerted in the opposite direction."], sc.PS285, [S,9,"PHYS1.PS2.4","Use free-body diagrams to illustrate the contact and non-contact forces acting on an object."], sc.PHYS211],
+  spike:[[S,6,"6.PS3.1","Analyze the sources of energy in a system to gather evidence supporting that energy is conserved during transfers."], sc.PS282, sc.PS285, [S,9,"PSCI.PS2.3","Plan and carry out an investigation about the relationship among force, mass, and acceleration using F=ma."], sc.PSCI33, sc.PHYS36],
+  legotech:[[S,2,"2.PS2.1","Analyze the push or the pull that occurs when objects collide or are connected."], [S,2,"2.PS3.2","Make observations and conduct experiments to provide evidence that friction produces heat and reduces or increases the motion of an object."], sc.PS343, sc.PS251, sc.PS285],
+  spheroblueprint:[sc.ETS151, sc.PS282, [S,8,"8.ETS1.1","Use a model of a device that incorporates an electromagnet to test solutions to a design problem with specific criteria and constraints."], sc.PSCI33, sc.PHYS36],
+  keva:[sc.KPS13, sc.KETS11, sc.ETS123, sc.ETS141, sc.ETS151, sc.PSCI33],
+  strawbees:[sc.KPS13, sc.KETS11, sc.ETS123, sc.ETS141, sc.ETS151],
+  makedo:[sc.KPS13, sc.KETS11, sc.ETS123, sc.ETS141, sc.ETS151],
+  chompsaw:[sc.ETS123, sc.ETS141, sc.ETS151, sc.PSCI33],
+  magblocks:[sc.KPS13, [S,3,"3.PS2.1","Explain cause and effect relationships of forces that cannot be seen, including magnetism and gravity."], [S,3,"3.PS3.3","Evaluate how magnets cause changes in the motion and position of objects, even when the objects are not touching the magnet."]],
+  airtoobz:[sc.PS222, sc.PS251, [S,7,"7.PS1.3","Develop a model to explain how changes to a system can be explained by changes in temperature and/or pressure and the effect of those changes on particle motion."]],
+  shaketables:[sc.ETS123, [S,3,"3.ESS3.1","Evaluate existing solutions that reduce the impact of natural hazards (e.g., earthquakes) on the environment."], [S,4,"4.ESS2.2","Explain how data from maps and other reliable sources can be used to determine patterns for the locations of mountain ranges, deep ocean trenches, volcanoes, and earthquakes."], [S,8,"8.ESS3.1","Collect data, map, and describe patterns in the locations of volcanoes and earthquakes to forecast the locations and likelihoods of future events."], [S,9,"ESS.ESS2.8","Using maps and numerical data, evaluate the claims, evidence, and reasoning that forces due to plate tectonics cause earthquake activity."]],
+  snapcircuits:[[S,2,"2.PS4.2","Use tools and materials to design and build a device to understand that light and sound travel in waves and can send signals over a distance."], sc.PS332, sc.PS343, [S,4,"4.ESS3.1","Explain that some resources are renewable (e.g., sunlight, wind, water) and some are not."], [S,6,"6.ESS3.2","Investigate and compare existing and developing technologies that utilize renewable and alternative energy resources."], [S,9,"PSCI.PS3.5","Design, build, and construct simple series circuits and simple parallel circuits using Ohm's Law."]],
+  littlebits:[sc.PS332, sc.PS343],
+  cubelets:[sc.PS332, sc.PS343],
+  microscopes:[sc.ETS221, [S,3,"3.LS1.2","Analyze the internal and external structures that aquatic and land organisms have to support survival, growth, behavior, and reproduction."], sc.LS171, [S,7,"7.LS1.2","Obtain information about the cellular structures of unicellular and multicellular organisms."], [S,9,"BIO2.ETS2.1","Research the development of the microscope and advances in microscopy technology."], [S,9,"HAP.LS1.3","Describe the organizational levels of the human body and observe patterns in cell types and tissue types across organ systems."]],
+  incubator:[[S,0,"K.LS3.1","Collect and analyze observational data to show that young living things are like, but not exactly like, their parents."], [S,1,"1.LS1.2","Observe and analyze how living organisms grow and change over time."], [S,2,"2.LS1.3","Identify ways in which some animals, both parents and offspring, participate in behaviors that help the offspring survive."], [S,3,"3.LS1.1","Use graphical representations to compare how species have unique and diverse life cycles."], [S,5,"5.LS3.2","Provide evidence and analyze data that plants and animals have traits inherited from parents and that variations of these traits exist."]],
+  bloodpressure:[sc.LS173, [S,9,"BIO1.LS1.2","Plan and conduct an investigation to provide evidence that feedback mechanisms maintain homeostasis."], [S,9,"HAP.LS1.15","Prepare and/or use a model of a human heart to explain systole and diastole."], [S,9,"HAP.LS1.16","Explain blood pressure in terms of systole and diastole. Describe the factors affecting blood pressure and its role in homeostasis."]],
+  virtualitee:[[S,3,"3.LS1.2","Analyze the internal and external structures that aquatic and land organisms have to support survival, growth, behavior, and reproduction."], [S,5,"5.LS1.1","Explain how organisms gather information through the senses, which is processed in the brain."], sc.LS173, [S,9,"HAP.LS1.2","Differentiate the major organ systems of the human body by their anatomy and physiology."], sc.BIO13],
+  mergecube:[[S,0,"K.LS1.3","Explain how animals, including humans, use their five senses to interact with the environment."], [S,1,"1.ESS1.1","Use observations or models of the sun, moon, and stars to describe patterns that can be predicted."], [S,3,"3.ESS1.1","Use data to categorize different bodies in our solar system including inner and outer planets, moons, asteroids, comets, and meteoroids."], [S,5,"5.ESS1.4","Explain the cause and effect relationship between the positions of the sun, earth, and moon and resulting eclipses, tides, and appearance of the moon."], sc.LS173],
+  metaquest:[[S,6,"6.ESS2.1","Diagram oceanic and atmospheric convection patterns in a system that flow due to uneven heating of the earth."], sc.LS171, [S,8,"8.PS2.3","Explain that gravitational interactions in a large-scale system (e.g., galaxies and solar system) are attractive and depend on the masses of and distance between objects."], [S,9,"ESS.ESS1.7","Analyze and interpret data to compare, contrast, and explain the characteristics of objects in the solar system."], sc.BIO13],
+  microbit:[[S,3,"3.ESS2.3","Use tables, graphs, and tools to describe precipitation, temperature, clouds, and wind to predict local weather and climate."], sc.ETS251, [S,6,"6.ESS2.7","Collect data to provide evidence for how the interactions of air masses result in changes in local weather conditions."], sc.ETS162, [S,8,"8.PS4.3","Explain that digitized signals, sent as wave pulses, are more reliable than analog signals to transmit information."], [S,9,"SCRE.ETS2.3","Identify the most appropriate scientific instruments and/or computer programs to gather data and analyze results."]],
+  measurement:[[S,0,"K.ETS2.1","Use appropriate tools (e.g. magnifying glass, rain gauge, basic balance scale) to make observations and answer testable scientific questions."], [S,0,"K.ESS2.1","Make observations to gather weather data using tools (e.g. thermometer, rain gauge)."], sc.ETS221, [S,5,"5.PS1.1","Analyze and interpret data from observations and measurements of the physical properties of matter."], sc.ETS251]
+};
+const C = "Computer Science";
+const csSeq = [C,0,"K.AT.1","Construct sequential events step-by-step in a logical order."];
+const csDebug4 = [C,4,"4.PC.1","Test and debug a given program in a block-based visual programming environment using arithmetic operators, conditionals, and repetition."];
+const csDesign3 = [C,3,"3.AT.1","Discuss the design process and use digital tools to illustrate potential solutions."];
+const csModel4 = [C,4,"4.FC.3","Create a simple digital model of a system and explain what the model shows and does not show."];
+const csIP = [C,7,"MS.NI.3","Describe the causes and effects of intellectual property as it relates to print and digital media, considering copyright, fair use, licensing, sharing, and attribution."];
+const csImpact = [C,7,"MS.IC.1","Identify and evaluate the impacts computer science innovations have had on our society."];
+const csProto = [C,9,"CS.AT.3","Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests."];
+const csOzo = [csSeq,[C,2,"2.AT.2","Compare and evaluate multiple ways to get a solution."],csDebug4,[C,5,"5.PC.1","Create simple animated stories or solve pre-existing problems using a precise sequence of instructions and simple loops."],[C,7,"MS.AT.3","Identify algorithms that make use of sequencing, selection, or iteration."]];
+const TN_CS = {
+  beebot:[csSeq,[C,0,"K.FC.2","Ask questions to conduct investigations, solve problems, and test solutions."],[C,1,"1.AT.1","Identify and revise problem-solving strategies to solve a simple problem."],[C,2,"2.AT.2","Compare and evaluate multiple ways to get a solution."]],
+  botfamily:[csSeq,[C,1,"1.AT.2","Classify and sort information into logical order with and/or without a computer."],[C,2,"2.AT.1","Plan and create a design document to illustrate thoughts, ideas, and stories in a sequential (step-by-step) manner."],[C,2,"2.AT.3","Categorize a group of items based on the attributes of actions of each item, with or without a computing device."]],
+  botley:[csSeq,[C,1,"1.AT.1","Identify and revise problem-solving strategies to solve a simple problem."],[C,2,"2.DA.2","Use if/then reasoning to understand relationships with data."],[C,3,"3.AT.2","Create an algorithm to solve a problem as a collaborative team."],[C,3,"3.PC.2","Define a problem or task, decompose it into smaller sub-problems."]],
+  ozobotari:csOzo, ozobotevo:csOzo,
+  spheroindi:[csSeq,[C,1,"1.AT.1","Identify and revise problem-solving strategies to solve a simple problem."],[C,2,"2.DA.2","Use if/then reasoning to understand relationships with data."],[C,2,"2.FC.4","Select technology or tools to solve a problem or design a solution."]],
+  spherobolt:[[C,3,"3.DA.1","Use data to highlight or propose cause-and-effect relationships, predict outcomes, or communicate an idea."],csDebug4,[C,5,"5.AT.2","Create an algorithm to solve a problem while detecting and debugging logical errors within the algorithm."],[C,7,"MS.AT.2","Create algorithms which include \"if…then…else\" type conditional statements to perform different operations depending on the values of inputs."],[C,9,"CS.PC.4","Design and develop iterative programs that combine control structures, including nested loops and compound conditionals."]],
+  finch:[csSeq,[C,2,"2.AT.1","Plan and create a design document to illustrate thoughts, ideas, and stories in a sequential (step-by-step) manner."],csDebug4,[C,7,"MS.PC.7","Design a function using a programming language."],[C,9,"CS.PC.7","Debug (identify and fix) errors in an algorithm or program that includes sequences and simple and complex loops."]],
+  microbit:[[C,3,"3.PC.3","Use numbers or letters to represent information in another form."],[C,4,"4.DA.2","Gather data to answer a question using a variety of computing and data visualization methods."],[C,5,"5.DA.1","Manipulate data to answer a question using a variety of computing methods and tools to collect, organize, graph, analyze, and publish."],[C,7,"MS.AT.1","Use clearly named variables of various data types to create generalized algorithms."],[C,9,"CS.DA.1","Create computational models that represent the relationships among different elements of data collected from a phenomenon or process."]],
+  cubelets:[[C,0,"K.FC.2","Ask questions to conduct investigations, solve problems, and test solutions."],[C,2,"2.FC.4","Select technology or tools to solve a problem or design a solution."],[C,4,"4.AT.1","Examine logical reasoning to predict outcomes of an algorithm."],[C,7,"MS.FC.2","Demonstrate skills in identifying and solving hardware and software problems that can occur during regular usage."],csProto],
+  drones:[[C,5,"5.PC.1","Create simple animated stories or solve pre-existing problems using a precise sequence of instructions and simple loops."],[C,5,"5.AT.2","Create an algorithm to solve a problem while detecting and debugging logical errors within the algorithm."],[C,7,"MS.PC.2","Create procedures with parameters that hide the complexity of a task and can be reused to solve similar tasks."],[C,7,"MS.PC.5","Use the iterative design process to systematically test and refine programs to improve performance and eliminate errors."],[C,9,"CS.PC.4","Design and develop iterative programs that combine control structures, including nested loops and compound conditionals."]],
+  gamego:[csDesign3,[C,5,"5.PC.1","Create simple animated stories or solve pre-existing problems using a precise sequence of instructions and simple loops."],[C,7,"MS.AT.1","Use clearly named variables of various data types to create generalized algorithms."],[C,7,"MS.PC.4","Provide proper attribution when incorporating existing code, media, and libraries into original programs."],[C,9,"CS.AT.2","Systematically design and develop programs for broad audiences by incorporating feedback from users."]],
+  vexaim:[csDebug4,[C,5,"5.AT.2","Create an algorithm to solve a problem while detecting and debugging logical errors within the algorithm."],[C,7,"MS.AT.2","Create algorithms which include \"if…then…else\" type conditional statements to perform different operations depending on the values of inputs."],[C,7,"MS.IC.2","Identify how computational systems are being used to collect and analyze information."],[C,9,"CS.IC.1b","Explain the privacy concerns related to the collection and generation of data through automated processes that may not be evident to users."]],
+  vexiq:[[C,4,"4.AT.2","Use flowcharts to create a plan or algorithm."],csDebug4,[C,5,"5.AT.1","Analyze and improve an algorithm that includes sequencing and simple patterns."],[C,7,"MS.PC.1","Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs."],[C,7,"MS.FC.4","Understand how collaboration is essential to computer science and apply collaborative skills to develop computational solutions."]],
+  vexcte:[csProto,[C,9,"CS.PC.1","Choose and apply an appropriate iterative design process to systematically test and refine a program to increase performance."],[C,9,"CS.PC.4","Design and develop iterative programs that combine control structures, including nested loops and compound conditionals."],[C,9,"CS.PC.5","Create parameters to organize a program to make it easier to follow, test, and debug."],[C,9,"CS.IC.3","Research the impact of computing technology on possible education and career pathways."]],
+  legocsai:[csSeq,[C,2,"2.DA.1","Use data to make decisions, identify solutions, or determine relationships."],csDebug4,[C,5,"5.PC.2","Identify bugs (errors) in basic programming."],[C,7,"MS.AT.4","Describe how algorithmic processes and automation increase efficiency."],[C,7,"MS.IC.2","Identify how computational systems are being used to collect and analyze information."]],
+  spike:[[C,7,"MS.PC.1","Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs."],[C,7,"MS.PC.2","Create procedures with parameters that hide the complexity of a task and can be reused to solve similar tasks."],[C,7,"MS.DA.2","Refine computational models based on the data they have generated."],[C,9,"CS.PC.3","Create and refine programs with Boolean conditionals to demonstrate the use of branches and logical operators."],[C,9,"CS.PC.7","Debug (identify and fix) errors in an algorithm or program."]],
+  snapcircuits:[[C,2,"2.FC.4","Select technology or tools to solve a problem or design a solution."],[C,3,"3.DA.1","Use data to highlight or propose cause-and-effect relationships, predict outcomes, or communicate an idea."],csDebug4,[C,7,"MS.FC.2","Demonstrate skills in identifying and solving hardware and software problems that can occur during regular usage."]],
+  littlebits:[[C,3,"3.DA.1","Use data to highlight or propose cause-and-effect relationships, predict outcomes, or communicate an idea."],[C,7,"MS.FC.1","Analyze the advantages and limitations of existing computing devices to improve user experience."],[C,7,"MS.FC.2","Demonstrate skills in identifying and solving hardware and software problems that can occur during regular usage."]],
+  ipad:[[C,1,"1.FC.1","Navigate to applications and documents by using desktop icons, windows, and menus."],[C,2,"2.IC.1","Recognize and describe the potential risks and dangers associated with various forms of online communications."],[C,4,"4.IC.3","Explain how hardware and applications can enable everyone, including people with disabilities, to do things they could not do otherwise."],[C,9,"CS.NI.5","Show an understanding of the ramifications of end-user license agreements and terms of service associated with granting rights to personal data."]],
+  mergecube:[[C,1,"1.FC.1","Navigate to applications and documents by using desktop icons, windows, and menus."],csModel4,[C,7,"MS.FC.1","Analyze the advantages and limitations of existing computing devices to improve user experience."]],
+  virtualitee:[csModel4,[C,4,"4.IC.3","Explain how hardware and applications can enable everyone, including people with disabilities, to do things they could not do otherwise."],[C,7,"MS.FC.1","Analyze the advantages and limitations of existing computing devices to improve user experience."]],
+  metaquest:[[C,7,"MS.FC.1","Analyze the advantages and limitations of existing computing devices to improve user experience."],[C,7,"MS.IC.1","Identify and evaluate the impacts computer science innovations have had on our society."],[C,9,"CS.NI.5","Show an understanding of the ramifications of end-user license agreements and terms of service associated with granting rights to personal data."]],
+  "3dprinter":[csDesign3,csModel4,csIP,csImpact,csProto],
+  laser:[csDesign3,csModel4,csIP,csProto],
+  uvprinter:[csDesign3,csIP,csImpact],
+  cnc:[csIP,csImpact,csProto,[C,9,"CS.IC.1c","Explain the positive and negative consequences that intellectual property laws can have on innovation."]],
+  bn2:[csDesign3,csIP,csImpact]
+};
+const TN = {};
+for (const src of [TN_CS, TN_SCIENCE, TN_MATH])
+  for (const [id, list] of Object.entries(src)) (TN[id] ||= []).push(...list);
+TN.flashforge = TN["3dprinter"].filter(s => s[1] >= 3);
+
+/* ========================================================= */
+const LEVELS ={1:{label:"Easy start",icon:"🌱"},2:{label:"Some practice",icon:"🌿"},3:{label:"Ready for a challenge",icon:"🌳"}};
+const TYPES = {machine:"Tech Learning Center", lend:"Lending Library"};
+const SUBJECTS = {
+  "Computer Science":["coding","computer science","cs","programming"],
+  "Math":["math","geometry","fraction","fractions","algebra","probability"],
+  "Science":["science","biology","physics","chemistry","earth science"],
+  "ELA":["ela","english","reading","writing","literacy","story","novel"],
+  "Social Studies":["social studies","history","geography","civics"],
+  "Art":["art","arts"],
+  "Engineering":["engineering","stem"],
+  "Business / CTE":["cte","business","career tech"]
+};
+const gradeName = g => g===-1 ? "PreK" : g===0 ? "K" : String(g);
+const gradeText = i => `${gradeName(i.grades[0])}–${gradeName(i.grades[1])}`;
+const byId = id => ITEMS.find(i => i.id === id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rx = w => new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "($|[^a-z0-9])");
+const fitsGrade = (i, g) => !g || (i.grades[0] <= g[1] && i.grades[1] >= g[0]);
+
+/* ---------- Explore grid ---------- */
+const state = {tab:"all", level:0, q:"", cat:"", grade:null};
+const grid = document.getElementById("grid");
+
+// Grade range a standard covers (middle school CS codes span 6-8; anything 9+ is high school)
+const sRange = s => s.code.startsWith("MS.") ? [6,8] : s.g>=9 ? [9,12] : [s.g,s.g];
+const stdGradeOf = s => { const [a,b] = sRange(s); return a===9 ? "High school" : a!==b ? `Grades ${a}–${b}` : a===-1 ? "PreK" : a===0 ? "K" : "Grade "+a; };
+const stds = i => (TN[i.id] || []).map(([subj,g,code,text]) => ({subj,g,code,text}));
+function searchText(i){
+  return [i.name,i.tagline,i.what,i.qty||"",i.keywords.join(" "),i.ideas.map(d=>d.s+" "+d.t).join(" "),
+    stds(i).map(s=>s.code+" "+s.text).join(" ")].join(" ").toLowerCase();
+}
+function standardsHTML(i){
+  const list = stds(i); if(!list.length) return "";
+  const subjects = [...new Set(list.map(s=>s.subj))];
+  return `<h3>🎯 Tennessee standards connections</h3>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:.9rem">Suggested connections to the Tennessee Academic Standards. Always check the full standard for your grade.</p>
+    ${subjects.map(subj => `<p style="margin:8px 0 4px"><strong>${esc(subj)}</strong></p><ul>${
+      list.filter(s=>s.subj===subj).sort((a,b)=>a.g-b.g).map(s=>`<li><span class="tag">${esc(s.code)}</span> <small>(${stdGradeOf(s)})</small>: ${esc(s.text)}</li>`).join("")
+    }</ul>`).join("")}
+    ${Object.keys(TN_SOURCES).length?`<p style="font-size:.85rem;color:var(--muted)">Sources: ${Object.entries(TN_SOURCES).map(([k,v])=>`<a href="${v.url}" target="_blank" rel="noopener">${esc(v.title)}</a>`).join(" · ")}</p>`:""}`;
+}
+function cardHTML(i){
+  const L = LEVELS[i.level];
+  return `<article class="card" data-open="${i.id}" tabindex="0" aria-label="${esc(i.name)}">
+    ${mediaHTML(i)}
+    <div class="body">
+      <h3>${esc(i.name)}</h3>
+      <div class="badges"><span class="badge ${i.type}">${TYPES[i.type]}</span><span class="badge lvl">${L.icon} ${L.label}</span><span class="badge lvl">${gradeText(i)}</span></div>
+      <p>${esc(i.tagline)}</p>
+      <button class="more" data-open="${i.id}">Take a look →</button>
+    </div>
+  </article>`;
+}
+function renderGrid(){
+  const q = state.q.trim().toLowerCase();
+  const list = ITEMS.filter(i => (state.tab==="all"||i.type===state.tab) && (!state.level||i.level===state.level)
+    && (!state.cat||i.cat===state.cat) && fitsGrade(i, state.grade) && (!q||searchText(i).includes(q)));
+  document.getElementById("count").textContent = `Showing ${list.length} of ${ITEMS.length}`;
+  grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="empty">Nothing matches that yet. Try another word, or ask Hub Helper!</p>`;
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  state.tab = b.dataset.tab;
+  document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x===b));
+  renderGrid();
+});
+document.getElementById("search").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
+const catSelect = document.getElementById("catSelect");
+catSelect.innerHTML = `<option value="">All categories</option>` + Object.entries(CATS).map(([k,c]) => `<option value="${k}">${c.label}</option>`).join("");
+catSelect.addEventListener("change", e => { state.cat = e.target.value; renderGrid(); });
+document.getElementById("gradeSelect").addEventListener("change", e => { state.grade = e.target.value ? e.target.value.split(",").map(Number) : null; renderGrid(); });
+const chips = document.getElementById("levelChips");
+chips.innerHTML = `<button data-level="0" aria-pressed="true">All levels</button>` +
+  Object.entries(LEVELS).map(([k,v]) => `<button data-level="${k}" aria-pressed="false">${v.icon} ${v.label}</button>`).join("");
+chips.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  state.level = +b.dataset.level;
+  chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  renderGrid();
+});
+
+/* ---------- Detail dialog ---------- */
+const dlg = document.getElementById("detail");
+function primaryAction(i){
+  if (i.type === "lend") return `<a class="btn primary" href="${HUB.reserveUrl}" target="_blank" rel="noopener">Reserve on MyTurn</a>`;
+  if (i.quote) return `<a class="btn primary" href="${HUB.quoteFormUrl}" target="_blank" rel="noopener">Request a quote</a>`;
+  return `<a class="btn primary" href="mailto:${HUB.contactEmail}?subject=${encodeURIComponent("Learning Center request: "+i.name)}">Email the STEM Hub</a>`;
+}
+function openDetail(id, anchor){
+  const i = byId(id); if(!i) return;
+  const L = LEVELS[i.level];
+  const notes = [i.qty ? `<strong>Available:</strong> ${esc(i.qty)}` : "", i.note ? esc(i.note) : "",
+    i.type==="lend" ? "Reserve on MyTurn, then coordinate pickup and return at the PIE Center STEM Hub. Your school's Innovation Specialist can often help." : ""].filter(Boolean);
+  dlg.innerHTML = `
+    <div class="d-head">
+      <button class="close" aria-label="Close" data-close>✕</button>
+      <div class="d-top">
+        ${mediaHTML(i)}
+        <div>
+          <h2>${esc(i.name)}</h2>
+          <p style="margin:0 0 8px;color:var(--muted)">${esc(i.tagline)}</p>
+          <div class="badges"><span class="badge ${i.type}">${TYPES[i.type]}</span><span class="badge lvl">${L.icon} ${L.label}</span><span class="badge lvl">Grades ${gradeText(i)}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="d-body">
+      <h3>What is it?</h3><p>${esc(i.what)}</p>
+      <h3>What could my students do?</h3>
+      <ul>${i.ideas.map(d=>`<li><span class="tag">${esc(d.s)}:</span> ${esc(d.t)}</li>`).join("")}</ul>
+      <h3>Your first 3 steps</h3>
+      <ol>${i.firstSteps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      ${standardsHTML(i)}
+      <h3>${i.type==="lend"?"Borrowing details":"Good to know"}</h3>
+      <p class="note">${notes.join("<br>")}</p>
+      ${(i.resources||[]).length?`<h3>Learn more</h3><ul>${i.resources.map(r=>`<li><a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join("")}</ul>`:""}
+    </div>
+    <div class="d-actions">
+      ${primaryAction(i)}
+      <button class="btn ghost" data-ask="${i.id}">Ask Hub Helper about this</button>
+    </div>`;
+  // When embedded in a tall frame (e.g. Google Sites), open the details next to what was clicked
+  // instead of in the middle of the frame, which might be scrolled out of view.
+  if (window.self !== window.top && anchor && innerHeight > 1100){
+    const top = Math.max(16, Math.min(anchor.getBoundingClientRect().top - 60, innerHeight - 720));
+    dlg.style.margin = "0 auto"; dlg.style.top = top + "px";
+  } else { dlg.style.margin = ""; dlg.style.top = ""; }
+  dlg.showModal();
+}
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+  const ask = e.target.closest("[data-ask]");
+  if (ask){ dlg.close(); userSays(`How do I get started with the ${byId(ask.dataset.ask).name}?`); }
+});
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-open]");
+  if (el){ e.preventDefault(); openDetail(el.dataset.open, el); }
+});
+grid.addEventListener("keydown", e => {
+  if (e.key==="Enter" && e.target.dataset.open) openDetail(e.target.dataset.open);
+});
+
+/* ---------- Hub Helper chat ---------- */
+const msgs = document.getElementById("messages");
+const quick = document.getElementById("quick");
+const ctx = {lastItem:null, awaitingSubject:false};
+
+function add(cls, html){
+  const d = document.createElement("div");
+  d.className = "msg " + cls; d.innerHTML = html;
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+}
+function setQuick(list){
+  quick.innerHTML = "";
+  list.forEach(t => { const b = document.createElement("button"); b.type="button"; b.textContent = t; b.onclick = () => userSays(t); quick.appendChild(b); });
+}
+function bot([html, replies=[]]){
+  setQuick([]);
+  const typing = add("bot typing", "<span></span><span></span><span></span>");
+  setTimeout(() => { typing.remove(); add("bot", html); setQuick(replies); }, 600);
+}
+function userSays(text){ add("user", esc(text)); bot(respond(text)); }
+document.getElementById("chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const inp = document.getElementById("chatText");
+  const t = inp.value.trim(); if(!t) return;
+  inp.value = ""; userSays(t);
+});
+
+const link = i => `<a href="#" data-open="${i.id}">${i.emoji} ${esc(i.name)}</a>`;
+const ext = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+const MAIN_MENU = ["I'm new. Where do I start?","Show me the machines","What can I borrow?","Ideas for my subject","Match my TN standards"];
+const SUBJECT_MENU = ["Math","Science","ELA","Social Studies","Art","Computer Science"];
+
+function detectSubject(t){
+  for (const [s, words] of Object.entries(SUBJECTS)) if (words.some(w => rx(w).test(t))) return s;
+  return null;
+}
+function detectCat(t){
+  for (const [k, c] of Object.entries(CATS)) if (c.words.some(w => rx(w).test(t))) return k;
+  return null;
+}
+function detectGrade(t){
+  if (/pre-?k|preschool/.test(t)) return [-1,-1];
+  if (/kinder/.test(t)) return [0,0];
+  if (/(^|[^a-z])k-?2([^0-9]|$)|primary|little ones|early learn/.test(t)) return [0,2];
+  if (/elementary/.test(t)) return [0,5];
+  if (/middle school/.test(t)) return [6,8];
+  if (/high school/.test(t)) return [9,12];
+  let m = t.match(/(\d{1,2})(st|nd|rd|th)\s*grade/) || t.match(/grade\s*(\d{1,2})/);
+  if (m){ const n = +m[1]; if (n>=1 && n<=12) return [n,n]; }
+  return null;
+}
+function gradeLabel(g){ return g[0]===g[1] ? (g[0]===-1?"PreK":g[0]===0?"kindergarten":`grade ${g[0]}`) : `grades ${gradeName(g[0])}–${gradeName(g[1])}`; }
+function matchItems(t){
+  return ITEMS.map(i => ({i, score: i.keywords.filter(k => rx(k).test(t)).length}))
+    .filter(x => x.score > 0).sort((a,b) => b.score - a.score).slice(0,4).map(x => x.i);
+}
+function ideasFor(subject, items){
+  return items.flatMap(i => i.ideas.filter(d => d.s===subject).map(d => ({i, t:d.t})));
+}
+function listItems(items, max=10){
+  const shown = items.slice(0,max);
+  return `<ul>${shown.map(i=>`<li>${link(i)}: ${esc(i.tagline)}</li>`).join("")}</ul>` +
+    (items.length > max ? `<p>…and ${items.length-max} more. Use the filters on the right to see them all.</p>` : "");
+}
+
+function respond(raw){
+  const t = raw.toLowerCase();
+  const has = (...w) => w.some(x => t.includes(x));
+  const subject = detectSubject(t);
+  const cat = detectCat(t);
+  const grade = detectGrade(t);
+  const matches = matchItems(t);
+
+  // Answering "which subject?"
+  if (ctx.awaitingSubject && subject){
+    ctx.awaitingSubject = false;
+    let pool = ctx.lastItem ? [ctx.lastItem] : ITEMS;
+    let ideas = ideasFor(subject, pool);
+    let intro = `Here are some <strong>${subject}</strong> ideas:`;
+    if (!ideas.length && ctx.lastItem){ ideas = ideasFor(subject, ITEMS); intro = `I don't have a ${subject} idea for the ${esc(ctx.lastItem.name)} yet, but here are some from other tools:`; }
+    if (!ideas.length) return [`<p>I don't have ${subject} ideas saved yet, but the STEM Hub team would love to brainstorm with you! Email <a href="mailto:${HUB.contactEmail}">${HUB.contactEmail}</a>.</p>`, MAIN_MENU];
+    return [`<p>${intro}</p><ul>${ideas.slice(0,6).map(x=>`<li>${link(x.i)}: ${esc(x.t)}</li>`).join("")}</ul><p>Click any tool to see how to get started.</p>`, ["Ideas for another subject", ...MAIN_MENU.slice(0,3)]];
+  }
+  ctx.awaitingSubject = false;
+
+  if (has("ideas for my subject","another subject")){
+    ctx.awaitingSubject = true;
+    if (t.includes("another")) ctx.lastItem = null;
+    return [`<p>Happy to help! What subject do you teach?</p>`, SUBJECT_MENU];
+  }
+
+  // Specific item + "get started" / safety
+  if (matches.length && has("start","first step","begin","learn","how do i use")){
+    const i = matches[0]; ctx.lastItem = i;
+    return [`<p>Great choice! Here's how to get started with the <strong>${esc(i.name)}</strong>:</p><ol>${i.firstSteps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${i.note?`<p>${esc(i.note)}</p>`:""}`, ["Ideas for my subject", i.type==="lend"?"How do I borrow?":"How much does it cost?", "Show me easy-start tools"]];
+  }
+  if (matches.length && has("safe","danger","hurt","training")){
+    const i = matches[0]; ctx.lastItem = i;
+    return [`<p>Good question to ask! For the <strong>${esc(i.name)}</strong>:</p><p>${esc(i.note || "It's beginner-friendly and safe for classroom use with normal supervision.")}</p><p>The STEM Hub team is happy to walk you through it the first time, so you won't be on your own.</p>`, ["How do I borrow?","Ideas for my subject"]];
+  }
+
+  if (/^(hi|hello|hey|good (morning|afternoon))\b/.test(t))
+    return [`<p>Hi there! 👋 What would you like to explore today?</p>`, MAIN_MENU];
+  if (has("thank")) return [`<p>Anytime! You're doing great. Come back whenever you have a question. 😊</p>`, MAIN_MENU];
+
+  // Services, costs, forms
+  if (has("cost","price","how much","quote","pay","invoice")){
+    return [`<p>Borrowing from the Lending Library is free! 🎉 Our fabrication services have small costs:</p><ul><li>${link(byId("3dprinter"))}: about <strong>$0.07 per gram</strong> of filament (210 keychains cost about $55).</li><li>${link(byId("laser"))}: material + <strong>$0.10 per minute</strong> of machine time + 15% for waste, with a <strong>$5 minimum</strong>. You'll get a sample with your quote.</li></ul><p>${ext(HUB.quoteFormUrl,"Request a quote here →")}</p>`, ["How do I borrow?","Show me the machines"]];
+  }
+  if (has("broken","missing","damaged","extend","extension","keep it longer","suggest")){
+    return [`<p>No problem. It happens! Use this form to request an extension, report missing or broken equipment, or suggest something new for the Hub:</p><p>${ext(HUB.helpFormUrl,"STEM Hub help form →")}</p>`, MAIN_MENU];
+  }
+  if (has("express","come to my school","bring it","deliver","bus","pie to go")){
+    return [`<p>🚐 <strong>STEM Hub Express</strong> brings STEM equipment and support right to your school! The STEM Hub team will coordinate the day, schedule, and equipment with you.</p><p>${ext(HUB.expressUrl,"Request STEM Hub Express on MyTurn →")}</p>`, ["What can I borrow?","How do I borrow?"]];
+  }
+  if (has("project","pbl","lesson plan","plan a lesson","unit plan")){
+    return [`<p>Try our AI <strong>PBL Designer</strong>. It helps you plan a project-based learning unit step by step.</p><p>${ext(HUB.pblUrl,"Open the PBL Designer →")}</p><p>Or tell me your subject and I'll suggest tools that fit.</p>`, ["Ideas for my subject"]];
+  }
+
+  // Beginner reassurance
+  if (has("i'm new","im new","new to","nervous","scared","intimidat","overwhelm","never used","beginner","where do i start","no experience","not techy","not a tech","easy")){
+    const easy = ITEMS.filter(i => i.level===1 && fitsGrade(i, grade));
+    const picks = ["beebot","ozobotevo","snapcircuits","keva","mergecube","microbit","3dprinter"].map(byId).filter(i => fitsGrade(i, grade));
+    return [`<p>You're in the right place, and you're not alone. Most teachers who visit the STEM Hub started with zero experience. 💛</p><p>Here are some favorite <strong>🌱 Easy start</strong> picks${grade?` for ${gradeLabel(grade)}`:""}:</p>${listItems(picks.length?picks:easy, 6)}<p>Tip: pick <em>one</em> thing, try it yourself for 20 minutes, then share it with students. You don't have to be an expert to learn alongside them.</p>`, ["Ideas for my subject","How do I borrow?","Show me the machines"]];
+  }
+
+  // Booking / borrowing process
+  if (has("borrow","reserve","check out","checkout","sign up","book a","pick up","pickup","return","contact","email","phone","where is","location")
+      && !matches.length && !cat && !subject){
+    if (has("what can","what do you have","what's available")) return listLending(grade);
+    return [`<p>Borrowing is easy:</p><ol><li>Find what you want here, then ${ext(HUB.reserveUrl,"reserve it on MyTurn")}.</li><li>Pick it up at the STEM Hub in the PIE Center (near the four classrooms). Pickup and return are coordinated with the STEM Hub team.</li><li>Your school's Innovation Specialist can often help, too!</li></ol><p>📧 <a href="mailto:${HUB.contactEmail}">${HUB.contactEmail}</a><br>📞 ${HUB.phone}<br>📍 ${HUB.address}</p>`, ["What can I borrow?","Need more time or something broke?","Can you bring it to my school?"]];
+  }
+
+  // Tennessee standards questions
+  const codeMatch = raw.match(/\b([A-Za-z0-9]{1,4}\.[A-Za-z0-9.\-]*[A-Za-z][A-Za-z0-9.\-]*)\b/);
+  if (codeMatch && ITEMS.some(i => stds(i).some(s => s.code.toLowerCase().startsWith(codeMatch[1].toLowerCase().replace(/\.$/,""))))){
+    const c = codeMatch[1].toLowerCase().replace(/\.$/,"");
+    const hits = ITEMS.map(i => ({i, s: stds(i).filter(s => s.code.toLowerCase().startsWith(c))})).filter(x => x.s.length);
+    return [`<p>These tools connect to <strong>${esc(codeMatch[1])}</strong>:</p><ul>${hits.map(x=>`<li>${link(x.i)}: ${x.s.map(s=>`<em>${esc(s.code)}</em> ${esc(s.text)}`).join("; ")}</li>`).join("")}</ul>`, ["Ideas for my subject","How do I borrow?"]];
+  }
+  if (has("standard","tn ready","tnready","tcap","aligned","alignment")){
+    const tnSubj = ["Computer Science","Science","Math"].includes(subject) ? subject : null;
+    if (!grade && !tnSubj && !matches.length)
+      return [`<p>Every tool has suggested connections to the <strong>Tennessee Academic Standards</strong> for Computer Science, Science, and Math. 🎯</p><p>Tell me your grade and subject, like <em>"4th grade science standards"</em> or <em>"computer science standards for kindergarten"</em>, or paste a standard code.</p>`, ["Kindergarten CS standards","3rd grade math standards","Middle school science standards"]];
+    const pool = matches.length ? matches : ITEMS;
+    const hits = pool.map(i => ({i, s: stds(i).filter(s => (!tnSubj || s.subj===tnSubj) && (!grade || (sRange(s)[0]<=grade[1] && sRange(s)[1]>=grade[0])))})).filter(x => x.s.length).sort((a,b) => b.s.length - a.s.length);
+    const label = [grade ? gradeLabel(grade) : "", tnSubj || ""].filter(Boolean).join(" ");
+    if (!hits.length) return [`<p>I don't have suggested ${esc(label)} standards connections yet. The STEM Hub team can help you find a fit: <a href="mailto:${HUB.contactEmail}">${HUB.contactEmail}</a>.</p>`, MAIN_MENU];
+    return [`<p>Tools that support <strong>${esc(label || "these")}</strong> Tennessee standards:</p><ul>${hits.slice(0,10).map(x=>`<li>${link(x.i)}: ${x.s.slice(0,3).map(s=>`<em>${esc(s.code)}</em> ${esc(s.text)}`).join("; ")}</li>`).join("")}</ul>${hits.length>10?`<p>…and ${hits.length-10} more.</p>`:""}<p>Click a tool to see all of its standards.</p>`, ["Ideas for my subject","How do I borrow?"]];
+  }
+
+  // Specific items
+  if (matches.length){
+    ctx.lastItem = matches[0];
+    if (subject){
+      const ideas = ideasFor(subject, matches);
+      if (ideas.length) return [`<p>Here's how you could use it in <strong>${subject}</strong>:</p><ul>${ideas.map(x=>`<li>${link(x.i)}: ${esc(x.t)}</li>`).join("")}</ul>`, [`How do I get started with the ${matches[0].name}?`, "Ideas for another subject"]];
+    }
+    if (matches.length === 1){
+      const i = matches[0], L = LEVELS[i.level];
+      return [`${PHOTOS[i.id]?`<img src="${PHOTOS[i.id]}" alt="${esc(i.name)}" style="display:block;max-width:100%;max-height:140px;margin:0 auto 8px;border-radius:12px;background:#fff">`:""}<p><strong>${i.emoji} ${esc(i.name)}</strong><br>${L.icon} ${L.label} · Grades ${gradeText(i)}${i.qty?` · ${esc(i.qty)}`:""}</p><p>${esc(i.what)}</p><p>Classroom ideas:</p><ul>${i.ideas.slice(0,2).map(d=>`<li><strong>${esc(d.s)}:</strong> ${esc(d.t)}</li>`).join("")}</ul><p>${link(i)}: see everything →</p>`, [`How do I get started with the ${i.name}?`, "Ideas for my subject", i.type==="lend"?"How do I borrow?":"How much does it cost?"]];
+    }
+    return [`<p>A few things might fit what you're looking for:</p>${listItems(matches)}<p>Click one to learn more, or ask me about one by name.</p>`, MAIN_MENU];
+  }
+
+  // Category / subject / grade combos
+  if (cat || subject || grade){
+    let pool = ITEMS.filter(i => (!cat || i.cat===cat) && fitsGrade(i, grade));
+    const where = [cat ? CATS[cat].label.replace(/^\S+\s/,"").toLowerCase() : "tools", grade ? `for ${gradeLabel(grade)}` : ""].join(" ").trim();
+    if (subject){
+      const ideas = ideasFor(subject, pool);
+      if (ideas.length) return [`<p>Here are some <strong>${subject}</strong> ideas using ${where}:</p><ul>${ideas.slice(0,6).map(x=>`<li>${link(x.i)}: ${esc(x.t)}</li>`).join("")}</ul>`, ["Ideas for another subject","I'm new. Where do I start?"]];
+    }
+    if (pool.length){
+      pool = pool.slice().sort((a,b)=>a.level-b.level);
+      return [`<p>Here are our <strong>${where}</strong> (easiest first):</p>${listItems(pool)}`, ["Ideas for my subject","How do I borrow?"]];
+    }
+    return [`<p>I couldn't find ${where} in the catalog. Try the filters on the right, or ask the STEM Hub team. They may have ideas!</p>`, MAIN_MENU];
+  }
+
+  // Browse
+  if (has("borrow","lend","library","kit","take home","loan","what do you have")) return listLending(null);
+  if (has("machine","tech","lab","make","equipment")){
+    const list = ITEMS.filter(i => i.type==="machine");
+    return [`<p>Here's what's in the <strong>Technology Learning Center</strong>:</p><ul>${list.map(i=>`<li>${link(i)}: ${LEVELS[i.level].icon} ${esc(i.tagline)}</li>`).join("")}</ul><p>🌱 = easy start, 🌿 = some practice, 🌳 = ready for a challenge</p>`, ["How much does it cost?","Show me easy-start tools"]];
+  }
+
+  return [`<p>Hmm, I'm not sure about that one yet. 🤔 Try asking about a tool by name (like "Ozobots" or "laser cutter"), a topic (like "robots for 2nd grade" or "science ideas"), or pick an option below.</p><p>You can always reach a real person at <a href="mailto:${HUB.contactEmail}">${HUB.contactEmail}</a>.</p>`, MAIN_MENU];
+}
+function listLending(grade){
+  const byCat = {};
+  ITEMS.filter(i => i.type==="lend" && fitsGrade(i, grade)).forEach(i => (byCat[i.cat] ||= []).push(i));
+  const html = Object.entries(byCat).map(([k, list]) => `<p><strong>${CATS[k].label}</strong><br>${list.map(link).join(", ")}</p>`).join("");
+  return [`<p>Here's everything in the <strong>Lending Library</strong>${grade?` for ${gradeLabel(grade)}`:""}. It's free to borrow!</p>${html}`, ["How do I borrow?","I'm new. Where do I start?"]];
+}
+
+/* ---------- Start ---------- */
+document.getElementById("reserveLink").href = HUB.reserveUrl;
+document.getElementById("footer").innerHTML = `${HUB.name} · ${esc(HUB.address)}<br><a href="mailto:${HUB.contactEmail}">${HUB.contactEmail}</a> · ${esc(HUB.phone)}`;
+// Rewrite quick-reply phrasings so they route correctly
+const _respond = respond;
+respond = function(raw){
+  const map = {"need more time or something broke?":"extension or broken","can you bring it to my school?":"express","how do i borrow?":"how do i borrow","show me easy-start tools":"easy","match my tn standards":"standards"};
+  return _respond(map[raw.toLowerCase()] || raw);
+};
+renderGrid();
+bot([`<p>Hi! I'm <strong>Hub Helper</strong> 👋</p><p>I can help you find things to borrow from the BCS STEM Hub, learn about our machines, and come up with ideas for your classroom. <strong>No experience needed.</strong></p><p>What would you like to do?</p>`, MAIN_MENU]);
+</script>
+</body>
+</html>
